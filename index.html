@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<style id="orient-style"></style>
+<title>永田町の覇者</title>
+<style>
+/* フォールバックフォント設定（外部フォント非依存） */
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700;900&family=Zen+Antique+Soft&family=Oswald:wght@200;300;400;600;700&display=swap" rel="stylesheet" onerror="this.remove()">
+<style>
+:root{
+  --bg:#07090e;--panel:#0c1118;--panel2:#111622;
+  --border:rgba(160,135,65,0.18);--border-hi:rgba(200,165,75,0.55);
+  --gold:#c8a84b;--gold-l:#e8cc78;--gold-d:rgba(200,168,75,0.3);
+  --red:#b91c1c;--red-b:#ef4444;
+  --cream:#ede8dc;--muted:#6a6050;--text:#ddd8c8;--text-d:rgba(221,216,200,0.55);
+  --blue:#1d4ed8;--blue-b:#3b82f6;--green:#166534;--green-b:#22c55e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',YuMincho,'MS Mincho',serif;background:var(--bg);color:var(--text);}
+body{background-image:radial-gradient(ellipse 70% 40% at 10% 5%,rgba(155,28,28,.07) 0%,transparent 55%),radial-gradient(ellipse 50% 60% at 90% 95%,rgba(200,168,75,.05) 0%,transparent 55%);}
+
+/* SCREENS */
+.screen{display:none;width:100%;height:100%;min-height:0;position:relative;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ── OPENING ── */
+#sc-open{align-items:center;justify-content:center;padding:30px 20px;overflow-y:auto;}
+#sc-count.active{display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+.op-wrap{max-width:640px;width:100%;animation:fadeUp .8s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.op-icon{text-align:center;font-size:44px;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(200,168,75,.5));}
+.op-title{font-family:‘Zen Antique Soft’,serif;font-size:clamp(26px,5vw,44px);color:var(–gold-l);text-align:center;letter-spacing:.15em;text-shadow:0 0 40px rgba(200,168,75,.4);margin-bottom:4px;}
+.op-sub{font-family:‘Oswald’,sans-serif;font-weight:200;font-size:10px;letter-spacing:.4em;color:var(–muted);text-align:center;text-transform:uppercase;margin-bottom:28px;}
+.op-divider{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.op-divider::before,.op-divider::after{content:’’;flex:1;height:1px;background:linear-gradient(90deg,transparent,var(–gold),transparent);}
+.op-divider span{color:var(–gold);font-size:11px;white-space:nowrap;}
+.op-story{background:rgba(0,0,0,.4);border:1px solid var(–border);border-radius:4px;padding:22px 26px;margin-bottom:24px;line-height:2;font-size:13px;color:var(–text-d);}
+.op-story p{margin-bottom:10px;}.op-story p:last-child{margin-bottom:0;}
+.op-story strong{color:var(–gold-l);}
+.op-btn{display:block;width:100%;padding:15px;background:linear-gradient(135deg,rgba(155,28,28,.8),rgba(100,15,15,.9));border:1px solid rgba(220,38,38,.5);border-radius:3px;font-family:‘Zen Antique Soft’,serif;font-size:17px;color:var(–cream);letter-spacing:.2em;cursor:pointer;text-align:center;transition:all .3s;box-shadow:0 0 20px rgba(155,28,28,.3);}
+.op-btn:hover{background:linear-gradient(135deg,rgba(185,28,28,.9),rgba(130,15,15,1));box-shadow:0 0 30px rgba(220,38,38,.4);transform:translateY(-1px);}
+
+/* ── GAME (通常期) ── */
+#sc-game{flex-direction:row;height:100%;height:100dvh;overflow:hidden;}
+
+/* Left status */
+.st-panel{width:270px;min-width:250px;background:var(–panel);border-right:1px solid var(–border);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;}
+.st-panel::-webkit-scrollbar{width:3px;}.st-panel::-webkit-scrollbar-thumb{background:var(–gold-d);}
+.st-head{padding:14px 14px 10px;border-bottom:1px solid var(–border);background:rgba(0,0,0,.3);}
+.st-pname{font-family:‘Zen Antique Soft’,serif;font-size:17px;color:var(–gold-l);letter-spacing:.1em;margin-bottom:1px;}
+.st-leader{font-size:10px;color:var(–muted);}
+.st-date{font-family:‘Oswald’,sans-serif;font-weight:300;font-size:12px;color:var(–gold);letter-spacing:.1em;margin-top:5px;}
+.st-sec{padding:10px 12px;border-bottom:1px solid var(–border);}
+.st-sec-t{font-family:‘Oswald’,sans-serif;font-weight:300;font-size:8px;letter-spacing:.3em;color:var(–muted);text-transform:uppercase;margin-bottom:8px;}
+.st-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.st-row:last-child{margin-bottom:0;}
+.st-name{font-size:11px;color:var(–text-d);}
+.st-val{font-family:‘Oswald’,sans-serif;font-weight:400;font-size:13px;color:var(–gold-l);}
+.st-val.big{font-size:20px;}
+.ap-pips{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;}
+.ap-pip{width:18px;height:18px;border-radius:2px;background:rgba(200,168,75,.12);border:1px solid rgba(200,168,75,.25);transition:all .3s;}
+.ap-pip.on{background:var(–gold);border-color:var(–gold-l);box-shadow:0 0 5px rgba(200,168,75,.5);}
+.pty-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.pty-row:last-child{border-bottom:none;}
+.pty-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.pty-name{font-size:10px;color:var(–text-d);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pty-seats{font-family:‘Oswald’,sans-serif;font-size:11px;color:var(–text);white-space:nowrap;}
+.pty-int{font-size:9px;color:var(–muted);white-space:nowrap;margin-left:2px;}
+
+/* Right action panel */
+.ac-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.ac-top{padding:14px 18px 10px;border-bottom:1px solid var(–border);background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.ac-top-l{font-family:‘Oswald’,sans-serif;font-weight:300;font-size:12px;color:var(–text-d);letter-spacing:.05em;}
+.ac-top-l strong{color:var(–gold);font-weight:600;}
+.ac-top-r{font-size:11px;color:var(–muted);}
+.ac-top-r strong{color:var(–gold);}
+.ac-body{flex:1;overflow-y:auto;padding:14px 16px;min-height:0;}
+.ac-body::-webkit-scrollbar{width:4px;}.ac-body::-webkit-scrollbar-thumb{background:var(–gold-d);}
+.sec-label{font-family:‘Oswald’,sans-serif;font-weight:300;font-size:8px;letter-spacing:.3em;color:var(–muted);text-transform:uppercase;margin-bottom:10px;margin-top:4px;display:flex;align-items:center;gap:8px;}
+.sec-label::after{content:’’;flex:1;height:1px;background:linear-gradient(90deg,var(–border),transparent);}
+.ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ac-btn{background:rgba(255,255,255,.03);border:1px solid var(–border);border-radius:4px;padding:14px 16px;cursor:pointer;transition:all .2s;text-align:left;position:relative;overflow:hidden;min-height:105px;}
+.ac-btn:hover{background:rgba(200,168,75,.07);border-color:rgba(200,168,75,.42);transform:translateY(-1px);}
+.ac-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+.ab-name{font-size:13px;color:var(–cream);font-weight:700;margin-bottom:4px;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.9),-1px 0 2px rgba(0,0,0,.8),1px 0 2px rgba(0,0,0,.8),0 -1px 2px rgba(0,0,0,.8);}
+.ab-cost{font-family:‘Oswald’,sans-serif;font-weight:400;font-size:10px;color:var(–gold);letter-spacing:.06em;margin-bottom:6px;text-shadow:0 1px 3px rgba(0,0,0,.9),-1px 0 2px rgba(0,0,0,.8),1px 0 2px rgba(0,0,0,.8),0 -1px 2px rgba(0,0,0,.8);}
+.ab-desc{font-size:11px;color:#e8e0d0;line-height:1.6;text-shadow:0 1px 3px rgba(0,0,0,0.9),-1px 0 2px rgba(0,0,0,0.7),1px 0 2px rgba(0,0,0,0.7),0 -1px 2px rgba(0,0,0,0.7);}
+
+/* Log */
+.log-wrap{border-top:1px solid var(–border);background:rgba(0,0,0,.3);height:90px;flex-shrink:0;overflow-y:auto;padding:6px 14px;}
+.log-wrap::-webkit-scrollbar{width:3px;}.log-wrap::-webkit-scrollbar-thumb{background:var(–gold-d);}
+.log-e{font-size:10px;color:var(–text-d);padding:2px 0;border-bottom:1px solid rgba(255,255,255,.03);line-height:1.6;}
+.log-e:last-child{border-bottom:none;}
+.log-e .ld{color:var(–muted);font-family:‘Oswald’,sans-serif;font-size:9px;margin-right:7px;}
+.log-e.lg{color:#86efac;}.log-e.lb{color:#fca5a5;}.log-e.le{color:var(–gold);}.log-e.lw{color:#fcd34d;}
+
+/* Next turn */
+.next-btn{margin:0 16px 10px;padding:11px;flex-shrink:0;background:linear-gradient(135deg,rgba(30,58,138,.6),rgba(15,30,80,.8));border:1px solid rgba(59,130,246,.35);border-radius:3px;font-family:‘Noto Serif JP’,serif;font-size:13px;color:var(–cream);letter-spacing:.1em;cursor:pointer;transition:all .3s;text-align:center;}
+.next-btn:hover{background:linear-gradient(135deg,rgba(37,99,235,.7),rgba(20,40,100,.9));border-color:rgba(96,165,250,.5);box-shadow:0 0 12px rgba(59,130,246,.2);}
+
+/* ── ELECTION ── */
+#sc-elec{flex-direction:row;height:100%;height:100dvh;overflow:hidden;}
+.em-area{flex:1;display:flex;flex-direction:column;background:var(–panel);overflow:hidden;min-width:0;}
+.em-head{padding:6px 12px;border-bottom:1px solid var(–border);background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.em-date{font-family:‘Oswald’,sans-serif;font-weight:700;font-size:15px;color:var(–red-b);letter-spacing:.1em;}
+.em-info{font-size:10px;color:var(–muted);}
+.em-ap{font-family:‘Oswald’,sans-serif;font-size:18px;color:var(–gold-l);text-align:right;}
+.em-media{font-size:9px;color:var(–muted);}
+
+/* Map */
+.map-container{flex:1;padding:2px 4px;overflow:hidden;display:flex;align-items:stretch;justify-content:stretch;min-height:0;min-width:0;}
+.jmap{display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(13,1fr);gap:2px;width:100%;height:100%;}
+.pc{border-radius:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:5.5px;font-weight:700;transition:all .2s;border:1px solid rgba(255,255,255,.06);position:relative;}
+.pc:hover{transform:scale(1.08);z-index:10;border-color:var(–gold);box-shadow:0 0 8px rgba(200,168,75,.5);}
+.pc.solid{cursor:default;border-color:rgba(59,130,246,.6);}
+.pc.solid:hover{transform:none;}
+.pc.empty{visibility:hidden;pointer-events:none;}
+.pc span{pointer-events:none;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.9);font-size:5.5px;}
+.pc.unified{outline:2px solid #fcd34d;outline-offset:-2px;}
+
+/* Seat bar */
+.sbar-wrap{padding:5px 10px;border-top:1px solid var(–border);background:rgba(0,0,0,.3);flex-shrink:0;}
+.sbar-lbl{font-family:‘Oswald’,sans-serif;font-weight:300;font-size:8px;letter-spacing:.25em;color:var(–muted);text-transform:uppercase;margin-bottom:5px;display:flex;justify-content:space-between;}
+.sbar{height:22px;border-radius:2px;overflow:hidden;display:flex;border:1px solid rgba(255,255,255,.1);}
+.sbar-seg{height:100%;transition:width .5s ease;display:flex;align-items:center;justify-content:center;font-family:‘Oswald’,sans-serif;font-size:9px;font-weight:700;color:rgba(255,255,255,.9);overflow:hidden;white-space:nowrap;}
+.majority-area{position:relative;height:14px;margin-top:3px;}
+.maj-mark{position:absolute;top:0;transform:translateX(-50%);font-family:‘Oswald’,sans-serif;font-size:8px;color:var(–gold);white-space:nowrap;}
+.maj-mark::before{content:‘▲’;display:block;text-align:center;font-size:7px;}
+
+/* Election right panel */
+.ea-panel{width:260px;min-width:240px;background:var(–panel);border-left:1px solid var(–border);display:flex;flex-direction:column;overflow:hidden;}
+.ea-head{padding:8px 12px;border-bottom:1px solid var(–border);background:rgba(0,0,0,.3);flex-shrink:0;}
+.ea-title{font-family:‘Oswald’,sans-serif;font-weight:700;font-size:12px;color:var(–red-b);letter-spacing:.1em;}
+.ea-apinfo{font-size:10px;color:var(–text-d);margin-top:3px;}
+.ea-list{flex:1;overflow-y:auto;padding:6px 8px;min-height:0;}
+.ea-list::-webkit-scrollbar{width:3px;}.ea-list::-webkit-scrollbar-thumb{background:var(–gold-d);}
+.ea-btn{width:100%;padding:7px 10px;margin-bottom:4px;background:rgba(255,255,255,.03);border:1px solid var(–border);border-radius:3px;cursor:pointer;transition:all .2s;text-align:left;}
+.ea-btn:hover{background:rgba(200,168,75,.06);border-color:rgba(200,168,75,.35);}
+.ea-btn:disabled{opacity:.28;cursor:not-allowed;}
+.ea-bn{font-size:11px;color:var(–cream);font-weight:700;margin-bottom:2px;}
+.ea-bc{font-family:‘Oswald’,sans-serif;font-size:9px;color:var(–gold);margin-bottom:2px;}
+.ea-bd{font-size:9px;color:var(–text-d);line-height:1.5;}
+.ea-bx{font-size:9px;color:var(–muted);margin-top:1px;}
+.ea-log{height:60px;border-top:1px solid var(–border);overflow-y:auto;padding:4px 8px;background:rgba(0,0,0,.2);}
+.ea-log::-webkit-scrollbar{width:3px;}.ea-log::-webkit-scrollbar-thumb{background:var(–gold-d);}
+.ea-next{padding:6px 8px;border-top:1px solid var(–border);flex-shrink:0;}
+.ea-next-btn{width:100%;padding:9px;background:linear-gradient(135deg,rgba(155,28,28,.8),rgba(90,10,10,.9));border:1px solid rgba(220,38,38,.5);border-radius:3px;color:var(–cream);font-family:‘Noto Serif JP’,serif;font-size:12px;letter-spacing:.1em;cursor:pointer;transition:all .3s;}
+.ea-next-btn:hover{background:linear-gradient(135deg,rgba(185,28,28,.9),rgba(120,10,10,1));box-shadow:0 0 12px rgba(220,38,38,.3);}
+
+/* ── RESULT ── */
+#sc-result{align-items:center;justify-content:flex-start;padding:28px 20px;overflow-y:auto;}
+.res-wrap{max-width:680px;width:100%;animation:fadeUp .7s ease both;}
+.end-badge{text-align:center;margin-bottom:14px;}
+.end-type{display:inline-block;font-family:‘Oswald’,sans-serif;font-weight:700;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:4px 14px;border-radius:2px;}
+.end-type.happy{background:rgba(21,128,61,.3);color:#86efac;border:1px solid rgba(34,197,94,.4);}
+.end-type.true{background:rgba(234,179,8,.3);color:#fef08a;border:1px solid rgba(234,179,8,.5);}
+.end-type.bad{background:rgba(146,64,14,.3);color:#fcd34d;border:1px solid rgba(217,119,6,.4);}
+.end-type.superbad{background:rgba(127,29,29,.3);color:#fca5a5;border:1px solid rgba(220,38,38,.4);}
+.res-title{font-family:‘Zen Antique Soft’,serif;font-size:clamp(22px,4vw,36px);color:var(–gold-l);text-align:center;letter-spacing:.15em;text-shadow:0 0 30px rgba(200,168,75,.4);margin-bottom:6px;}
+.res-sub{font-size:11px;color:var(–muted);text-align:center;letter-spacing:.08em;margin-bottom:24px;}
+.res-seats-box{background:rgba(0,0,0,.4);border:1px solid var(–border);border-radius:4px;padding:18px;margin-bottom:16px;}
+.rsb-t{font-family:‘Oswald’,sans-serif;font-weight:300;font-size:8px;letter-spacing:.3em;color:var(–muted);text-transform:uppercase;margin-bottom:12px;}
+.rsb-num{text-align:center;margin-bottom:14px;}
+.rsb-n{font-family:‘Oswald’,sans-serif;font-size:52px;font-weight:700;color:var(–gold-l);line-height:1;}
+.rsb-nl{font-size:11px;color:var(–muted);margin-top:3px;}
+.rsb-maj{font-size:11px;margin-top:6px;}
+.res-all{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px;}
+.ra-item{background:rgba(255,255,255,.03);border:1px solid var(–border);border-radius:3px;padding:8px;text-align:center;}
+.ra-name{font-size:9px;color:var(–text-d);margin-bottom:3px;}
+.ra-seats{font-family:‘Oswald’,sans-serif;font-size:17px;color:var(–text);font-weight:600;}
+.ra-chg{font-size:9px;margin-top:1px;}
+.ra-chg.up{color:#86efac;}.ra-chg.down{color:#fca5a5;}.ra-chg.same{color:var(–muted);}
+.res-story{background:rgba(0,0,0,.3);border:1px solid var(–border);border-radius:4px;padding:18px;line-height:2;font-size:12px;color:var(–text-d);margin-bottom:16px;}
+.res-story p{margin-bottom:8px;}.res-story p:last-child{margin-bottom:0;}
+.replay-btn{display:block;width:100%;padding:14px;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(–border);border-radius:3px;color:var(–text-d);font-family:‘Noto Serif JP’,serif;font-size:13px;letter-spacing:.1em;cursor:pointer;transition:all .3s;}
+.replay-btn:hover{background:rgba(200,168,75,.07);border-color:var(–gold-d);color:var(–cream);}
+
+/* ── MODAL ── */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(3px);animation:fadeIn .2s ease;}
+.modal-ov.hide{display:none;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-box{background:var(–panel2);border:1px solid var(–border-hi);border-radius:6px;padding:24px;max-width:480px;width:92%;animation:slideUp .25s ease;max-height:82vh;overflow-y:auto;}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.modal-box::-webkit-scrollbar{width:3px;}.modal-box::-webkit-scrollbar-thumb{background:var(–gold-d);}
+.m-title{font-family:‘Zen Antique Soft’,serif;font-size:17px;color:var(–gold-l);margin-bottom:4px;letter-spacing:.08em;}
+.m-sub{font-size:10px;color:var(–muted);margin-bottom:14px;letter-spacing:.03em;}
+.m-body{font-size:12px;color:var(–text-d);line-height:1.85;margin-bottom:16px;}
+.m-body strong{color:var(–cream);}
+.m-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.m-opt{padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid var(–border);border-radius:3px;cursor:pointer;transition:all .2s;font-size:11px;color:var(–text);text-align:left;}
+.m-opt:hover{background:rgba(200,168,75,.07);border-color:rgba(200,168,75,.38);}
+.m-opt.sel{background:rgba(200,168,75,.12);border-color:var(–gold);}
+.m-btns{display:flex;gap:8px;justify-content:flex-end;}
+.m-btn{padding:9px 18px;border-radius:3px;cursor:pointer;font-family:‘Noto Serif JP’,serif;font-size:12px;transition:all .2s;border:1px solid;}
+.m-btn.conf{background:rgba(155,28,28,.7);border-color:rgba(220,38,38,.5);color:var(–cream);}
+.m-btn.conf:hover{background:rgba(185,28,28,.9);}
+.m-btn.conf:disabled{opacity:.35;cursor:not-allowed;}
+.m-btn.canc{background:rgba(255,255,255,.04);border-color:var(–border);color:var(–text-d);}
+.m-btn.canc:hover{background:rgba(255,255,255,.08);}
+.rbox{background:rgba(0,0,0,.4);border:1px solid var(–border);border-radius:3px;padding:12px;margin-bottom:12px;}
+.rrow{display:flex;justify-content:space-between;padding:3px 0;font-size:11px;}
+.rrow .rl{color:var(–text-d);}.rrow .rv{color:var(–gold-l);font-family:‘Oswald’,sans-serif;}
+.rrow .rv.g{color:#86efac;}.rrow .rv.b{color:#fca5a5;}
+
+/* Toast */
+.toast-c{position:fixed;top:14px;right:14px;z-index:300;display:flex;flex-direction:column;gap:7px;max-width:300px;pointer-events:none;}
+.toast{background:var(–panel2);border:1px solid var(–border-hi);border-radius:4px;padding:10px 14px;animation:toastIn .3s ease both;font-size:11px;color:var(–text);line-height:1.6;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+@keyframes toastIn{from{opacity:0;transform:translateX(18px);}to{opacity:1;transform:translateX(0);}}
+.toast.out{animation:toastOut .3s ease both;}
+@keyframes toastOut{from{opacity:1;transform:translateX(0);}to{opacity:0;transform:translateX(18px);}}
+.toast-t{font-weight:700;color:var(–gold-l);margin-bottom:2px;}
+.toast.g .toast-t{color:#86efac;}.toast.b .toast-t{color:#fca5a5;}.toast.e .toast-t{color:var(–gold-l);}
+</style>
+
+</head>
+<body>
+
+<div id="rotate-overlay" style="display:none;position:fixed;inset:0;background:#07090e;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+  <div style="font-size:48px">📱</div>
+  <div style="font-family:'Noto Serif JP',serif;color:#c8a84b;font-size:16px;letter-spacing:.1em">横画面にしてください</div>
+  <div style="font-size:10px;color:#6a6050;letter-spacing:.2em">PLEASE ROTATE YOUR DEVICE</div>
+</div>
+<div class="toast-c" id="toastC"></div>
+<div class="modal-ov hide" id="mOv"><div class="modal-box" id="mBox">
+  <div class="m-title" id="mT"></div><div class="m-sub" id="mS"></div>
+  <div class="m-body" id="mB"></div><div class="m-opts" id="mO"></div>
+  <div class="m-btns" id="mBtns"></div>
+</div></div>
+
+<!-- OPENING -->
+
+<div class="screen active" id="sc-open">
+  <div class="op-wrap">
+    <div class="op-icon">⛩</div>
+    <div class="op-title">永田町の覇者</div>
+    <div class="op-sub">Political Party Simulation · 2030</div>
+    <div class="op-divider"><span>◆ あらすじ ◆</span></div>
+    <div class="op-story">
+      <p>西暦<strong>2030年</strong>。自由党総裁・<strong>安分鑑三</strong>が内閣総理大臣として<strong>12年間</strong>君臨し続ける日本。自由党（283議席）と日新党（28議席）の連立与党は鉄壁の数を誇り、野党はその力を失い続けていた。</p>
+      <p>そんな中、自由党元幹事長・<strong>山村俊彦</strong>は政敵・安分を倒すべく15名の同志と共に離党。新党<strong>「民政党」</strong>を旗揚げした。これにより自由党は283議席となった。</p>
+      <p>安分は宣言した——「次の衆議院選挙で連立与党が過半数を割れば、私は首相を辞し政権を明け渡す」</p>
+      <p>その言葉を聞いた山村の目に、静かな炎が宿った。<br>選挙まで残り<strong>1年</strong>。政権奪取への戦いが、今始まる。</p>
+    </div>
+    <button class="op-btn" onclick="startGame()">── 政権奪取へ ──</button>
+  </div>
+</div>
+
+<!-- GAME -->
+
+<div class="screen" id="sc-game">
+  <div class="st-panel">
+    <div class="st-head">
+      <div class="st-pname">民政党</div>
+      <div class="st-leader">総裁：山村 俊彦</div>
+      <div class="st-date" id="stDate">2030年1月</div>
+    </div>
+    <div class="st-sec">
+      <div class="st-sec-t">党勢</div>
+      <div class="st-row"><span class="st-name">議席数</span><span class="st-val big" id="stSeats">15</span></div>
+      <div class="st-row"><span class="st-name">全国支持率</span><span class="st-val" id="stSup">5.00%</span></div>
+      <div class="st-row"><span class="st-name">協力者</span><span class="st-val" id="stSupp">0人</span></div>
+      <div class="st-row"><span class="st-name">資金</span><span class="st-val" id="stFund">0円</span></div>
+    </div>
+    <div class="st-sec">
+      <div class="st-sec-t">行動力</div>
+      <div class="ap-pips" id="apPips"></div>
+    </div>
+    <div class="st-sec" style="flex:1">
+      <div class="st-sec-t">各党状況</div>
+      <div id="ptyList"></div>
+    </div>
+  </div>
+  <div class="ac-panel">
+    <div class="ac-top">
+      <div class="ac-top-l"><strong id="acMonth">2030年1月</strong>　通常期フェーズ</div>
+      <div class="ac-top-r">選挙まで <strong id="monthsLeft">12</strong> ヶ月</div>
+    </div>
+    <div class="ac-body">
+      <div class="sec-label">アクション</div>
+      <div class="ac-grid">
+        <button class="ac-btn" onclick="act('support')">
+          <div class="ab-name">🤝 協力者集め</div>
+          <div class="ab-cost">1ポイント</div>
+          <div class="ab-desc">協力者を+1,000人。資金・演説・支持率に恩恵。</div>
+        </button>
+        <button class="ac-btn" onclick="act('fund')">
+          <div class="ab-name">💴 資金集め</div>
+          <div class="ab-cost">3ポイント</div>
+          <div class="ab-desc">500万円＋協力者×1万円×全国支持率を獲得。</div>
+        </button>
+        <button class="ac-btn" onclick="act('criticize')">
+          <div class="ab-name">📢 与党批判</div>
+          <div class="ab-cost">2ポイント</div>
+          <div class="ab-desc">90%で与党支持率−0.5〜1%。5%で自党に反発。</div>
+        </button>
+        <button class="ac-btn" onclick="openFusion()">
+          <div class="ab-name">🤲 他党融和</div>
+          <div class="ab-cost">4ポイント</div>
+          <div class="ab-desc">野党1党との親密度+10%。大政党ほど上がりにくい。</div>
+        </button>
+        <button class="ac-btn" onclick="openSpeech()">
+          <div class="ab-name">🎤 演説</div>
+          <div class="ab-cost">1pt＋1,000万円</div>
+          <div class="ab-desc">都道府県を選んで支持率UP。人口が少ない程効果大。</div>
+        </button>
+        <button class="ac-btn" onclick="showList()">
+          <div class="ab-name">📊 一覧</div>
+          <div class="ab-cost">0ポイント（無料）</div>
+          <div class="ab-desc">各党の議席数・全国支持率を確認。</div>
+        </button>
+        <button class="ac-btn" id="noconf-btn" style="display:none;background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.4);grid-column:span 2;" onclick="doNoConfidence()">
+          <div class="ab-name" style="color:#fca5a5">⚔ 内閣不信任案</div>
+          <div class="ab-cost">10ポイント</div>
+          <div class="ab-desc">野党の平均親密度−野党数×10%の確率で可決。成功で即衆議院解散・選挙へ。</div>
+        </button>
+      </div>
+    </div>
+    <div class="log-wrap" id="logWrap"></div>
+    <button class="next-btn" onclick="nextTurn()">翌月へ進む →</button>
+  </div>
+</div>
+
+<!-- ELECTION -->
+
+<div class="screen" id="sc-elec">
+  <div class="em-area">
+    <div class="em-head">
+      <div>
+        <div class="em-date" id="elecDate">2031年1月11日</div>
+        <div class="em-info">第○○回 衆議院議員総選挙 選挙戦</div>
+      </div>
+      <div style="text-align:right">
+        <div class="em-ap" id="elecAP">AP: 10</div>
+        <div class="em-media" id="elecMedia">メディア出演: 残り3回</div>
+      </div>
+    </div>
+    <div class="map-container">
+      <div class="jmap" id="jmap"></div>
+    </div>
+    <div class="sbar-wrap">
+      <div class="sbar-lbl"><span>予想議席数分布（465議席）</span><span style="color:var(--gold)">過半数：233議席</span></div>
+      <div class="sbar" id="seatBar"></div>
+      <div class="majority-area" id="majArea"></div>
+    </div>
+  </div>
+  <div class="ea-panel">
+    <div class="ea-head">
+      <div class="ea-title">選挙戦 アクション</div>
+      <div class="ea-apinfo" id="eaAP">行動力: 10/10</div>
+    </div>
+    <div class="ea-list">
+      <button class="ea-btn" onclick="eCriticize()">
+        <div class="ea-bn">📢 与党批判</div>
+        <div class="ea-bc">3ポイント</div>
+        <div class="ea-bd">与党支持率を90%の確率で−0.5〜1%。</div>
+      </button>
+      <button class="ea-btn" id="mediaBtn" onclick="eMedia()">
+        <div class="ea-bn">📺 メディア出演</div>
+        <div class="ea-bc">5ポイント</div>
+        <div class="ea-bd">全国支持率+0.5%</div>
+        <div class="ea-bx" id="mediaLeft">残り3回</div>
+      </button>
+      <button class="ea-btn" onclick="eRegional()">
+        <div class="ea-bn">📣 地方に呼びかけ</div>
+        <div class="ea-bc">3ポイント</div>
+        <div class="ea-bd">比例ブロック域内の全都道府県支持率UP。</div>
+      </button>
+      <button class="ea-btn" onclick="eUnify()">
+        <div class="ea-bn">🤝 野党地方共闘</div>
+        <div class="ea-bc">1pt（東阪神 2pt）</div>
+        <div class="ea-bd">1都道府県で候補一本化。野党支持率80%流入。</div>
+      </button>
+      <button class="ea-btn" onclick="eMerge()">
+        <div class="ea-bn">🔗 野党合併提案</div>
+        <div class="ea-bc">5ポイント</div>
+        <div class="ea-bd">親密度÷12%の確率で合併。</div>
+      </button>
+      <button class="ea-btn" onclick="eAbsorb()">
+        <div class="ea-bn">⬆ 野党吸収合併提案</div>
+        <div class="ea-bc">10ポイント</div>
+        <div class="ea-bd">親密度÷3%の確率で相手党に吸収される。トゥルーエンド狙い。</div>
+      </button>
+      <button class="ea-btn" onclick="eLeaderTalk()">
+        <div class="ea-bn">🤝 党首会談</div>
+        <div class="ea-bc">1ポイント</div>
+        <div class="ea-bd">選んだ野党との親密度をわずかに上昇（他党融和の1/10）。</div>
+      </button>
+    </div>
+    <div class="ea-log" id="eaLog"></div>
+    <div class="ea-next"><button class="ea-next-btn" onclick="eNextDay()">翌日へ →</button></div>
+  </div>
+</div>
+
+<!-- COUNTING ANIMATION -->
+
+<div class="screen" id="sc-count">
+  <div style="background:var(--bg);height:100vh;display:flex;flex-direction:column;overflow:hidden;">
+    <!-- ヘッダー -->
+    <div style="padding:6px 14px;border-bottom:1px solid var(--border);background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div style="font-family:'Zen Antique Soft',serif;font-size:16px;color:var(--gold-l);letter-spacing:.1em;">第○○回 衆議院議員総選挙　開票速報</div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;color:var(--red-b);letter-spacing:.05em;" id="countPhaseLabel">小選挙区 開票中…</div>
+        <button onclick="skipCounting()" style="padding:5px 12px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:3px;color:var(--text-d);font-size:10px;cursor:pointer;font-family:'Noto Serif JP',serif;">スキップ</button>
+      </div>
+    </div>
+    <!-- メインエリア：地図＋右パネル -->
+    <div style="flex:1;display:flex;gap:0;overflow:hidden;min-height:0;">
+      <!-- 地図（選挙時と同じレイアウト） -->
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;">
+        <div class="map-container" style="flex:1;">
+          <div class="jmap" id="count-main-map"></div>
+        </div>
+        <!-- 下部バー -->
+        <div style="padding:5px 10px;border-top:1px solid var(--border);background:rgba(0,0,0,.3);flex-shrink:0;">
+          <div style="font-size:8px;font-family:'Oswald',sans-serif;letter-spacing:.2em;color:var(--muted);margin-bottom:3px;display:flex;justify-content:space-between;text-transform:uppercase;"><span id="countBarLabel">小選挙区</span><span style="color:var(--gold)">過半数：233</span></div>
+          <div class="sbar" id="count-sbar" style="height:18px;"></div>
+          <div class="majority-area" id="count-maj"></div>
+        </div>
+      </div>
+      <!-- 右側：獲得議席カウンター -->
+      <div style="width:180px;flex-shrink:0;display:flex;flex-direction:column;border-left:1px solid var(--border);background:var(--panel);overflow:hidden;">
+        <div style="padding:6px 10px;border-bottom:1px solid var(--border);font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;">獲得議席</div>
+        <div style="flex:1;overflow-y:auto;padding:6px;" id="count-party-panel"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+
+<div class="screen" id="sc-result">
+  <div class="res-wrap">
+    <div class="end-badge"><span class="end-type" id="endBadge">END</span></div>
+    <div class="res-title" id="resTitle"></div>
+    <div class="res-sub" id="resSub"></div>
+    <div class="res-seats-box">
+      <div class="rsb-t">選挙結果</div>
+      <div class="rsb-num">
+        <div class="rsb-n" id="resSeats">0</div>
+        <div class="rsb-nl" id="resSeatsLbl">民政党 獲得議席</div>
+        <div class="rsb-maj" id="resMaj"></div>
+      </div>
+      <div class="sbar" id="resSBar" style="height:18px;margin-bottom:10px;"></div>
+      <div class="res-all" id="resAll"></div>
+    </div>
+    <div class="res-story" id="resStory"></div>
+    <button class="replay-btn" onclick="resetGame()">── もう一度プレイする ──</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════
+const PREFS=[
+  {id:'hokkaido',n:'北海道',pop:524,sm:8,bl:'hokkaido',c:14,r:1},
+  {id:'aomori',n:'青森',pop:122,sm:3,bl:'tohoku',c:13,r:3},
+  {id:'iwate',n:'岩手',pop:121,sm:3,bl:'tohoku',c:13,r:4},
+  {id:'miyagi',n:'宮城',pop:230,sm:5,bl:'tohoku',c:13,r:5},
+  {id:'akita',n:'秋田',pop:96,sm:3,bl:'tohoku',c:12,r:4},
+  {id:'yamagata',n:'山形',pop:107,sm:3,bl:'tohoku',c:12,r:5},
+  {id:'fukushima',n:'福島',pop:184,sm:4,bl:'tohoku',c:12,r:6},
+  {id:'ibaraki',n:'茨城',pop:287,sm:7,bl:'kita_k',c:12,r:7},
+  {id:'tochigi',n:'栃木',pop:194,sm:4,bl:'kita_k',c:11,r:7},
+  {id:'gunma',n:'群馬',pop:196,sm:4,bl:'kita_k',c:10,r:7},
+  {id:'saitama',n:'埼玉',pop:735,sm:15,bl:'minami_k',c:11,r:8},
+  {id:'chiba',n:'千葉',pop:628,sm:13,bl:'minami_k',c:12,r:8},
+  {id:'tokyo',n:'東京',pop:1396,sm:25,bl:'tokyo',c:11,r:9},
+  {id:'kanagawa',n:'神奈川',pop:921,sm:18,bl:'minami_k',c:10,r:9},
+  {id:'niigata',n:'新潟',pop:220,sm:5,bl:'hokushin',c:10,r:6},
+  {id:'toyama',n:'富山',pop:104,sm:3,bl:'hokushin',c:9,r:7},
+  {id:'ishikawa',n:'石川',pop:113,sm:3,bl:'hokushin',c:8,r:7},
+  {id:'fukui',n:'福井',pop:77,sm:2,bl:'hokushin',c:8,r:8},
+  {id:'yamanashi',n:'山梨',pop:81,sm:2,bl:'minami_k',c:10,r:8},
+  {id:'nagano',n:'長野',pop:207,sm:5,bl:'hokushin',c:9,r:8},
+  {id:'shizuoka',n:'静岡',pop:366,sm:8,bl:'tokai',c:10,r:10},
+  {id:'aichi',n:'愛知',pop:754,sm:15,bl:'tokai',c:9,r:9},
+  {id:'mie',n:'三重',pop:179,sm:4,bl:'tokai',c:8,r:9},
+  {id:'shiga',n:'滋賀',pop:141,sm:3,bl:'kinki',c:8,r:10},
+  {id:'kyoto',n:'京都',pop:258,sm:6,bl:'kinki',c:7,r:9},
+  {id:'osaka',n:'大阪',pop:884,sm:19,bl:'kinki',c:7,r:10},
+  {id:'hyogo',n:'兵庫',pop:549,sm:12,bl:'kinki',c:6,r:10},
+  {id:'nara',n:'奈良',pop:133,sm:3,bl:'kinki',c:7,r:11},
+  {id:'wakayama',n:'和歌山',pop:93,sm:2,bl:'kinki',c:6,r:11},
+  {id:'tottori',n:'鳥取',pop:56,sm:2,bl:'chugoku',c:6,r:9},
+  {id:'shimane',n:'島根',pop:67,sm:2,bl:'chugoku',c:5,r:9},
+  {id:'okayama',n:'岡山',pop:191,sm:5,bl:'chugoku',c:6,r:10},
+  {id:'hiroshima',n:'広島',pop:282,sm:7,bl:'chugoku',c:5,r:10},
+  {id:'yamaguchi',n:'山口',pop:136,sm:4,bl:'chugoku',c:4,r:10},
+  {id:'tokushima',n:'徳島',pop:73,sm:2,bl:'shikoku',c:7,r:12},
+  {id:'kagawa',n:'香川',pop:96,sm:3,bl:'shikoku',c:7,r:11},
+  {id:'ehime',n:'愛媛',pop:133,sm:4,bl:'shikoku',c:6,r:12},
+  {id:'kochi',n:'高知',pop:70,sm:2,bl:'shikoku',c:6,r:13},
+  {id:'fukuoka',n:'福岡',pop:511,sm:11,bl:'kyushu',c:4,r:11},
+  {id:'saga',n:'佐賀',pop:81,sm:2,bl:'kyushu',c:3,r:11},
+  {id:'nagasaki',n:'長崎',pop:132,sm:4,bl:'kyushu',c:2,r:11},
+  {id:'kumamoto',n:'熊本',pop:176,sm:5,bl:'kyushu',c:3,r:12},
+  {id:'oita',n:'大分',pop:114,sm:3,bl:'kyushu',c:4,r:12},
+  {id:'miyazaki',n:'宮崎',pop:107,sm:3,bl:'kyushu',c:4,r:13},
+  {id:'kagoshima',n:'鹿児島',pop:160,sm:4,bl:'kyushu',c:3,r:13},
+  {id:'okinawa',n:'沖縄',pop:146,sm:4,bl:'kyushu',c:1,r:13},
+];
+
+const BLOCKS={
+  hokkaido:{n:'北海道',s:8,p:['hokkaido']},
+  tohoku:{n:'東北',s:13,p:['aomori','iwate','miyagi','akita','yamagata','fukushima']},
+  kita_k:{n:'北関東',s:19,p:['ibaraki','tochigi','gunma','saitama']},
+  minami_k:{n:'南関東',s:22,p:['chiba','kanagawa','yamanashi']},
+  tokyo:{n:'東京',s:17,p:['tokyo']},
+  hokushin:{n:'北陸信越',s:11,p:['niigata','toyama','ishikawa','fukui','nagano']},
+  tokai:{n:'東海',s:21,p:['shizuoka','aichi','mie']},
+  kinki:{n:'近畿',s:28,p:['shiga','kyoto','osaka','hyogo','nara','wakayama']},
+  chugoku:{n:'中国',s:11,p:['tottori','shimane','okayama','hiroshima','yamaguchi']},
+  shikoku:{n:'四国',s:6,p:['tokushima','kagawa','ehime','kochi']},
+  kyushu:{n:'九州',s:20,p:['fukuoka','saga','nagasaki','kumamoto','oita','miyazaki','kagoshima','okinawa']},
+};
+
+// 一文字略称
+const PARTY_CHAR={jiyuto:'自',nisshin:'新',minsei:'民',shinmin:'革',kokumin:'国',mirai:'未',reiwa:'令',kyosan:'京',shakai:'社',minshuto:'主'};
+
+const PARTY_DEF={
+  jiyuto:{n:'自由党',sn:'自由',col:'#dc2626',is:283,sup:48,gov:true,reg:{tohoku:3,chugoku:3,shikoku:3}},
+  nisshin:{n:'日新党',sn:'日新',col:'#2563eb',is:28,sup:8,gov:true,reg:{kinki:3}},
+  minsei:{n:'民政党',sn:'民政',col:'#16a34a',is:15,sup:5,gov:false,player:true,reg:{}},
+  shinmin:{n:'真民革命党',sn:'真民革',col:'#ea580c',is:46,sup:10,gov:false,reg:{tokyo:3,kita_k:3,tokai:3}},
+  kokumin:{n:'国民党',sn:'国民',col:'#7c3aed',is:42,sup:9,gov:false,reg:{kita_k:3,hokushin:3}},
+  mirai:{n:'未来党',sn:'未来',col:'#0891b2',is:25,sup:6,gov:false,reg:{hokkaido:3,tohoku:3}},
+  reiwa:{n:'令和党',sn:'令和',col:'#db2777',is:21,sup:5,gov:false,reg:{kyushu:3}},
+  kyosan:{n:'京産党',sn:'京産',col:'#d97706',is:4,sup:2,gov:false,reg:{kinki:3}},
+  shakai:{n:'社会党',sn:'社会',col:'#65a30d',is:1,sup:1,gov:false,reg:{kyushu:3}},
+};
+
+// ═══════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════
+let G={};
+
+function initState(){
+  G.parties={};
+  for(const[id,d] of Object.entries(PARTY_DEF)){
+    G.parties[id]={
+      id,name:d.n,sn:d.sn,col:d.col,
+      seats:d.is,sup:d.sup,
+      alive:true,player:!!d.player,gov:!!d.gov,
+      intimacy:d.player?100:(Math.floor(Math.random()*21)+10),
+    };
+  }
+  G.pl={supporters:0,funds:0,ap:10,mediaUsed:0,unified:new Set()};
+  G.pref={};
+  for(const p of PREFS){
+    G.pref[p.id]={};
+    for(const[pid,d] of Object.entries(PARTY_DEF)){
+      let b=d.sup;
+      if(d.reg[p.bl]!==undefined) b=Math.max(0,b+d.reg[p.bl]);
+      else if(Object.keys(d.reg).length>0) b=Math.max(0,b-1);
+      G.pref[p.id][pid]=b;
+    }
+    normPref(p.id);
+  }
+  G.turn=0; G.phase='normal'; G.eDay=0; G.absorbedBy=null; G.merged=new Set();
+  G.round=1;          // 第何回選挙か（1 or 2）
+  G.r2turn=0;         // 第2期のターン数（0〜47）
+  G.r2govMaj=true;    // 第2期：与党過半数か
+  G.r2preSeats=0;     // 第2期開始時の民政党議席数（公示前勢力）
+  G.r2absorbedBy=null;// 第2期の吸収先
+  G.noConfidence=false;// 内閣不信任案フラグ
+}
+
+function normPref(id){
+  const s=G.pref[id]; let t=0;
+  for(const v of Object.values(s)) t+=v;
+  if(t<=0)return;
+  const f=100/t;
+  for(const k of Object.keys(s)) s[k]=s[k]*f;
+}
+function normAll(){for(const p of PREFS) if(!p.empty) normPref(p.id);}
+
+// 演説専用: 民政党の支持率をgain分だけ増やし、他党から按分して奪う
+function speechGain(prefId, gain){
+  const s=G.pref[prefId];
+  const cur=s['minsei']||0;
+  const room=100-cur;
+  if(room<=0)return 0;
+  const actual=Math.min(gain,room);
+  // 他党合計
+  let othersTotal=0;
+  for(const[k,v] of Object.entries(s)) if(k!=='minsei') othersTotal+=v;
+  if(othersTotal<=0){s['minsei']=Math.min(100,cur+actual);return actual;}
+  // 他党から按分して奪う
+  const factor=actual/othersTotal;
+  for(const k of Object.keys(s)){
+    if(k!=='minsei') s[k]=Math.max(0,s[k]*(1-factor));
+  }
+  s['minsei']=cur+actual;
+  // 合計を100に正規化（誤差修正）
+  normPref(prefId);
+  return actual;
+}
+
+function calcNatSup(pid){
+  let tp=0,ws=0;
+  for(const p of PREFS){
+    if(p.pop<=0)continue;
+    tp+=p.pop; ws+=(G.pref[p.id]?.[pid]||0)*p.pop;
+  }
+  return tp>0?ws/tp:0;
+}
+function syncSup(){
+  for(const p of Object.values(G.parties)) if(p.alive) p.sup=calcNatSup(p.id);
+}
+function applyDelta(pid,d){
+  for(const p of PREFS) G.pref[p.id][pid]=Math.max(0,(G.pref[p.id][pid]||0)+d);
+}
+
+// helpers
+const rand=()=>Math.random();
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const fmt=n=>n>=1e8?(n/1e8).toFixed(1)+'億円':n>=1e4?Math.floor(n/1e4)+'万円':n+'円';
+const fmtS=n=>n.toFixed(2)+'%';
+const govPties=()=>Object.values(G.parties).filter(p=>p.alive&&p.gov);
+const oppPties=()=>Object.values(G.parties).filter(p=>p.alive&&!p.player&&!p.gov);
+const player=()=>G.parties['minsei'];
+
+// ═══════════════════════════════════════
+//  UI
+// ═══════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateUI(){
+  const pl=player();
+  const months=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  let dateStr;
+  if(G.round===1){
+    dateStr=`2030年${months[G.turn]}`;
+  }else{
+    const y=2031+Math.floor(G.r2turn/12);
+    const m=G.r2turn%12;
+    dateStr=`${y}年${months[m]}（第2期）`;
+  }
+  document.getElementById('stDate').textContent=dateStr;
+  document.getElementById('acMonth').textContent=dateStr;
+  document.getElementById('stSeats').textContent=pl.seats;
+  document.getElementById('stSup').textContent=fmtS(pl.sup);
+  document.getElementById('stSupp').textContent=G.pl.supporters.toLocaleString()+'人';
+  document.getElementById('stFund').textContent=fmt(G.pl.funds);
+  const mLeft=G.round===1?12-G.turn:48-G.r2turn;
+  document.getElementById('monthsLeft').textContent=mLeft;
+
+  // AP pips
+  const pip=document.getElementById('apPips'); pip.innerHTML='';
+  for(let i=0;i<10;i++){
+    const d=document.createElement('div');
+    d.className='ap-pip'+(i<G.pl.ap?' on':'');
+    pip.appendChild(d);
+  }
+
+  // Party list
+  const list=document.getElementById('ptyList'); list.innerHTML='';
+  Object.values(G.parties).filter(p=>p.alive).sort((a,b)=>b.seats-a.seats).forEach(p=>{
+    const row=document.createElement('div');
+    row.className='pty-row';
+    const gov=p.gov?'<span style="font-size:8px;color:#fca5a5;margin-left:2px">与</span>':'';
+    const int=(!p.player&&!p.gov)?`<span class="pty-int">${Math.round(p.intimacy)}%</span>`:'';
+    row.innerHTML=`<div class="pty-dot" style="background:${p.col}"></div><span class="pty-name">${p.name}${gov}</span><span class="pty-seats">${p.seats}議</span>${int}`;
+    list.appendChild(row);
+  });
+}
+
+function log(msg,type=''){
+  const wrap=document.getElementById('logWrap');
+  const m=['01','02','03','04','05','06','07','08','09','10','11','12'];
+  const d=document.createElement('div');
+  d.className='log-e'+(type?' '+type[0]:'');
+  d.innerHTML=`<span class="ld">2030.${m[G.turn]}</span>${msg}`;
+  wrap.appendChild(d);
+  wrap.scrollTop=wrap.scrollHeight;
+}
+
+function eLog(msg,type=''){
+  const wrap=document.getElementById('eaLog');
+  const day=10+G.eDay+1;
+  const d=document.createElement('div');
+  d.className='log-e'+(type?' '+type[0]:'');
+  d.innerHTML=`<span class="ld">01.${String(day).padStart(2,'0')}</span>${msg}`;
+  wrap.appendChild(d);
+  wrap.scrollTop=wrap.scrollHeight;
+}
+
+function toast(title,msg,type=''){
+  const c=document.getElementById('toastC');
+  const t=document.createElement('div');
+  t.className='toast'+(type?' '+type:'');
+  t.innerHTML=`<div class="toast-t">${title}</div>${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300);},3500);
+}
+
+function canDo(ap,funds=0){
+  if(G.pl.ap<ap){toast('行動力不足',`残り${G.pl.ap}pt`,'b');return false;}
+  if(G.pl.funds<funds){toast('資金不足',fmt(funds)+'必要','b');return false;}
+  return true;
+}
+
+// ═══════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════
+let mSel=null;
+function showModal({title,sub='',body='',opts=[],btns=[]}){
+  document.getElementById('mT').textContent=title;
+  document.getElementById('mS').textContent=sub;
+  document.getElementById('mB').innerHTML=body;
+  const oc=document.getElementById('mO'); oc.innerHTML=''; mSel=null;
+  // ダブルタップ用タイマー
+  const tapTimers={};
+  for(const o of opts){
+    const b=document.createElement('button');
+    b.className='m-opt'; b.innerHTML=o.label; b.dataset.v=o.value;
+    b.onclick=()=>{
+      oc.querySelectorAll('.m-opt').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel'); mSel=o.value;
+      const conf=document.querySelector('.m-btn.conf');
+      if(conf) conf.disabled=false;
+      // ダブルタップ検出
+      if(o.onDblClick){
+        if(tapTimers[o.value]){
+          clearTimeout(tapTimers[o.value]);
+          delete tapTimers[o.value];
+          o.onDblClick(o.value);
+        }else{
+          tapTimers[o.value]=setTimeout(()=>delete tapTimers[o.value], 400);
+        }
+      }
+    };
+    oc.appendChild(b);
+  }
+  const bc=document.getElementById('mBtns'); bc.innerHTML='';
+  for(const b of btns){
+    const el=document.createElement('button');
+    el.className=`m-btn ${b.t||'canc'}`; el.textContent=b.l;
+    if(b.t==='conf'&&opts.length>0) el.disabled=true;
+    el.onclick=()=>{hideModal();if(b.cb)b.cb(mSel);};
+    bc.appendChild(el);
+  }
+  document.getElementById('mOv').classList.remove('hide');
+}
+function hideModal(){document.getElementById('mOv').classList.add('hide');}
+
+// ═══════════════════════════════════════
+//  ACTIONS
+// ═══════════════════════════════════════
+function act(type){
+  if(type==='support'){
+    if(!canDo(1))return;
+    G.pl.ap-=1;
+    const gain=G.round===2?500:1000;
+    G.pl.supporters+=gain;
+    log(`協力者集め。現在${G.pl.supporters.toLocaleString()}人`,'g');
+    toast('協力者集め',`+${gain}人 → ${G.pl.supporters.toLocaleString()}人`,'g');
+  }
+  else if(type==='fund'){
+    if(!canDo(3))return;
+    G.pl.ap-=3;
+    const got=Math.floor(5000000+G.pl.supporters*10000*(player().sup/100));
+    G.pl.funds+=got;
+    log(`資金集め。${fmt(got)}獲得。総資金:${fmt(G.pl.funds)}`,'g');
+    toast('資金集め',`${fmt(got)}獲得`,'g');
+  }
+  else if(type==='criticize'){
+    if(!canDo(2))return;
+    G.pl.ap-=2;
+    const r=rand();
+    if(r<0.05){
+      applyDelta('minsei',-1.5); normAll(); syncSup();
+      log('与党批判が逆効果。民政党支持率-1.5%','b');
+      toast('与党批判 失敗','反発を受けた。民政党-1.5%','b');
+    }else if(r<0.15){
+      log('与党批判は効果なし');
+      toast('与党批判','効果がなかった…');
+    }else{
+      let drop=0.5+rand()*0.5+Math.floor(G.pl.supporters/500)*0.01;
+      if(G.round===2) drop*=0.5;
+      const gs=govPties(); const gt=gs.reduce((s,p)=>s+p.sup,0);
+      gs.forEach(p=>applyDelta(p.id,-drop*(gt>0?p.sup/gt:0.5)));
+      normAll(); syncSup();
+      log(`与党批判成功。与党支持率-${drop.toFixed(2)}%${G.round===2?' (第2期半減)':''}`,'g');
+      toast('与党批判 成功',`与党支持率-${drop.toFixed(2)}%`,'g');
+    }
+  }
+  updateUI();
+}
+
+function openFusion(){
+  if(!canDo(4))return;
+  const os=oppPties();
+  if(!os.length){toast('野党なし','融和できる野党がいない');return;}
+  showModal({
+    title:'他党融和',sub:'4ポイント消費',
+    body:'働きかける野党を選んでください。',
+    opts:os.map(p=>{
+      const baseEff=Math.min(10,10*(100/Math.max(p.seats,10))/10);
+      const eff=G.round===2?baseEff*0.75:baseEff;
+      return{label:`<strong>${p.name}</strong>　${p.seats}議席　親密度:${Math.round(p.intimacy)}%<br><small style="color:var(--text-d)">効果:+${eff.toFixed(1)}%${G.round===2?' (×0.75)':''}</small>`,value:p.id};
+    }),
+    btns:[
+      {l:'キャンセル',t:'canc'},
+      {l:'働きかける',t:'conf',cb:(v)=>{
+        if(!v)return;
+        G.pl.ap-=4;
+        const baseEff2=Math.min(10,10*(100/Math.max(G.parties[v].seats,10))/10);
+        const eff=G.round===2?baseEff2*0.75:baseEff2;
+        G.parties[v].intimacy=Math.min(100,G.parties[v].intimacy+eff);
+        log(`${G.parties[v].name}に融和。親密度:${Math.round(G.parties[v].intimacy)}%`,'g');
+        toast('他党融和',`${G.parties[v].name} 親密度+${eff.toFixed(1)}%`,'g');
+        updateUI();
+      }}
+    ]
+  });
+}
+
+// 都道府県ダブルタップ用タイマー管理
+const prefTapTimers={};
+
+function openSpeech(){
+  if(!canDo(1))return;
+  const hf=G.pl.funds>=10000000;
+
+  // execSpeech: 実際に演説を実行する関数
+  function execSpeech(pid){
+    if(!pid)return;
+    const apCost=hf?1:2;
+    if(!canDo(apCost))return;
+    if(hf) G.pl.funds-=10000000;
+    G.pl.ap-=apCost;
+    const pref=PREFS.find(p=>p.id===pid);
+    const sb=Math.floor(G.pl.supporters/10000);
+    const baseGain=(1000/pref.pop)*Math.pow(1.05,sb);
+    const actual=speechGain(pid,baseGain);
+    syncSup();
+    log(`${pref.n}で演説。支持率+${actual.toFixed(2)}% → ${G.pref[pid]['minsei'].toFixed(1)}%`,'g');
+    toast(`${pref.n}で演説`,`+${actual.toFixed(2)}% → ${G.pref[pid]['minsei'].toFixed(1)}%`,'g');
+    updateUI();
+    hideModal();
+  }
+
+  showModal({
+    title:'演説',sub:`1pt＋1,000万円 / 資金不足時は2pt　★都道府県をダブルタップで即演説`,
+    body:`資金:<strong>${fmt(G.pl.funds)}</strong>`,
+    opts:PREFS.map(p=>{
+      const cur=G.pref[p.id]['minsei']||0;
+      const sb=Math.floor(G.pl.supporters/10000);
+      const gain=(1000/p.pop)*Math.pow(1.05,sb);
+      return{
+        label:`<strong>${p.n}</strong>　現:${cur.toFixed(1)}%　効果:+${gain.toFixed(2)}%<br><small style="color:var(--muted)">${p.pop}万人</small>`,
+        value:p.id,
+        onDblClick:(pid)=>execSpeech(pid),
+      };
+    }),
+    btns:[
+      {l:'キャンセル',t:'canc'},
+      {l:'演説する',t:'conf',cb:(pid)=>execSpeech(pid)}
+    ]
+  });
+}
+
+function doNoConfidence(){
+  if(!canDo(10))return;
+  const os=oppPties();
+  if(!os.length){toast('野党なし','','b');return;}
+  const avgInt=os.reduce((s,p)=>s+p.intimacy,0)/os.length;
+  const prob=Math.max(0, avgInt - os.length*10);
+  showModal({
+    title:'⚔ 内閣不信任案',sub:'10ポイント消費',
+    body:`野党の平均親密度: <strong>${avgInt.toFixed(1)}%</strong><br>野党数: <strong>${os.length}党</strong><br>可決確率: <strong style="color:${prob>50?'#86efac':'#fca5a5'}">${prob.toFixed(1)}%</strong><br><br>可決されれば衆議院が解散し選挙戦に突入します。`,
+    btns:[
+      {l:'キャンセル',t:'canc'},
+      {l:'提出する',t:'conf',cb:()=>{
+        G.pl.ap-=10;
+        if(rand()*100<prob){
+          log('内閣不信任案が可決！衆議院解散・選挙戦へ！','e');
+          toast('不信任案 可決！','衆議院解散！','g');
+          setTimeout(()=>startElection(),800);
+        }else{
+          log('内閣不信任案は否決された','b');
+          toast('不信任案 否決','可決されなかった…','b');
+          updateUI();
+        }
+      }}
+    ]
+  });
+}
+
+function showList(){
+  const rows=Object.values(G.parties).filter(p=>p.alive).sort((a,b)=>b.seats-a.seats)
+    .map(p=>`<div class="rrow"><span class="rl"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${p.col};margin-right:6px"></span>${p.name}${p.gov?'（与）':''}</span><span class="rv">${p.seats}議席　${fmtS(p.sup)}</span></div>`).join('');
+  showModal({title:'各党一覧',sub:'議席数・全国支持率',
+    body:`<div class="rbox">${rows}</div><div style="font-size:10px;color:var(--muted)">過半数ライン: 233議席 / 与党連立: ${govPties().reduce((s,p)=>s+p.seats,0)}議席</div>`,
+    btns:[{l:'閉じる',t:'canc'}]
+  });
+}
+
+// ═══════════════════════════════════════
+//  MONTHLY EVENTS
+// ═══════════════════════════════════════
+function monthEvents(){
+  const evs=[];
+  for(const p of oppPties()){
+    const prob=Math.max(0,(p.intimacy-50)/5)/100;
+    if(rand()<prob) evs.push({t:'merge',p:p.id});
+  }
+  if(rand()<0.10) evs.push({t:'scandal'});
+  if(rand()<0.07) evs.push({t:'surge'});
+  const sm=G.parties['shinmin'],km=G.parties['kokumin'];
+  if(sm?.alive&&!G.merged.has('shinmin')&&rand()<0.01) evs.push({t:'grand'});
+  if(sm?.alive&&km?.alive&&rand()<0.02) evs.push({t:'coalition'});
+  if(rand()<0.08) evs.push({t:'minsei_surge'});
+  // 衆議院解散（1%）
+  if(rand()<0.01) evs.push({t:'dissolution'});
+  return evs;
+}
+
+function elecDayEvents(){
+  return monthEvents().filter(()=>rand()<0.5);
+}
+
+function applyEvent(ev){
+  if(ev.t==='merge'){
+    const p=G.parties[ev.p];
+    showModal({
+      title:'合併申し入れ',sub:`${p.name}より`,
+      body:`<strong>${p.name}</strong>（親密度${Math.round(p.intimacy)}%）から合併の申し入れ。<br>合併すると${p.seats}議席と支持率${fmtS(p.sup)}が民政党に加わる。`,
+      btns:[
+        {l:'断る',t:'canc',cb:()=>log(`${p.name}の合併申し入れを断った`,'w')},
+        {l:'合併を受け入れる',t:'conf',cb:()=>doMerge(ev.p)}
+      ]
+    });
+  }
+  else if(ev.t==='scandal'){
+    const drop=0.5+rand()*0.5;
+    govPties().forEach(g=>applyDelta(g.id,-drop/govPties().length));
+    normAll(); syncSup();
+    toast('⚡ 与党スキャンダル',`与党支持率-${drop.toFixed(2)}%`,'e');
+    log(`イベント：与党スキャンダル。与党-${drop.toFixed(2)}%`,'e');
+  }
+  else if(ev.t==='surge'){
+    const os=oppPties().filter(p=>p.id!=='minsei');
+    if(!os.length)return;
+    const tgt=os[ri(0,os.length-1)];
+    PREFS.forEach(p=>G.pref[p.id][tgt.id]=(G.pref[p.id][tgt.id]||0)*1.5);
+    normAll(); syncSup();
+    toast(`${tgt.name}が躍進！`,`支持率×1.5倍`,'e');
+    log(`イベント：${tgt.name}躍進。支持率${fmtS(tgt.sup)}`,'e');
+  }
+  else if(ev.t==='grand'){
+    const sm=G.parties['shinmin'],jy=G.parties['jiyuto'];
+    jy.seats+=sm.seats;
+    PREFS.forEach(p=>{G.pref[p.id]['jiyuto']=(G.pref[p.id]['jiyuto']||0)+(G.pref[p.id]['shinmin']||0);G.pref[p.id]['shinmin']=0;});
+    sm.alive=false; sm.seats=0; G.merged.add('shinmin');
+    normAll(); syncSup();
+    toast('⚠ 大連立！','真民革命党が自由党に合流！','b');
+    log(`イベント：大連立。真民革命党→自由党。自由党${jy.seats}議席`,'b');
+  }
+  else if(ev.t==='coalition'){
+    const sm=G.parties['shinmin'],km=G.parties['kokumin'];
+    if(!sm?.alive||!km?.alive)return;
+    const ns=sm.seats+km.seats;
+    G.parties['minshuto']={id:'minshuto',name:'民主党',sn:'民主',col:'#c026d3',seats:ns,sup:(sm.sup+km.sup)*1.1,alive:true,player:false,gov:false,intimacy:Math.max(sm.intimacy,km.intimacy)};
+    PREFS.forEach(p=>{G.pref[p.id]['minshuto']=(G.pref[p.id]['shinmin']||0)+(G.pref[p.id]['kokumin']||0);G.pref[p.id]['shinmin']=0;G.pref[p.id]['kokumin']=0;});
+    sm.alive=false; km.alive=false; sm.seats=0; km.seats=0;
+    G.merged.add('shinmin'); G.merged.add('kokumin');
+    normAll(); syncSup();
+    toast('野党共闘！',`真民革命党＋国民党→民主党（${ns}議席）`,'e');
+    log(`イベント：野党共闘。民主党誕生（${ns}議席）`,'e');
+  }
+  else if(ev.t==='minsei_surge'){
+    applyDelta('minsei',2); normAll(); syncSup();
+    toast('民政党躍進！','全国支持率+2%','g');
+    log('イベント：民政党躍進。支持率+2%','g');
+  }
+  else if(ev.t==='dissolution'){
+    showModal({
+      title:'⚡ 衆議院解散！',
+      sub:'突発イベント',
+      body:`安分内閣が衆議院を電撃解散した！<br>通常の任期を待たず、即座に選挙戦に突入する。<br><br><strong style="color:#fca5a5">現在 2030年${['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'][G.turn]} — 準備期間が短い！</strong>`,
+      btns:[{l:'選挙戦へ',t:'conf',cb:()=>{
+        log('衆議院解散！緊急選挙戦に突入！','b');
+        startElection();
+      }}]
+    });
+  }
+}
+
+function doMerge(pid){
+  const p=G.parties[pid],pl=player();
+  pl.seats+=p.seats;
+  PREFS.forEach(pr=>{G.pref[pr.id]['minsei']=(G.pref[pr.id]['minsei']||0)+(G.pref[pr.id][pid]||0);G.pref[pr.id][pid]=0;});
+  p.alive=false; p.seats=0; G.merged.add(pid);
+  normAll(); syncSup();
+  toast('合併成立！',`${p.name}が民政党に合流！民政党${pl.seats}議席`,'g');
+  log(`${p.name}と合併。民政党${pl.seats}議席`,'g');
+  updateUI();
+}
+
+// ═══════════════════════════════════════
+//  TURN ADVANCE
+// ═══════════════════════════════════════
+function nextTurn(){
+  G.pl.ap=10;
+  if(G.round===1){
+    G.turn++;
+    if(G.turn>=12){startElection();return;}
+  }else{
+    G.r2turn++;
+    // 6ヶ月ごとに与党支持率回復
+    if(G.r2turn%6===0){
+      applyDelta('jiyuto',10); applyDelta('nisshin',2);
+      normAll(); syncSup();
+      log('与党の地力が回復。自由党+10%・日新党+2%','w');
+    }
+    // 上限48ヶ月
+    if(G.r2turn>=48){
+      log('任期満了。衆議院選挙が始まる！','e');
+      startElection(); return;
+    }
+    // 解散確率（与党過半数時5%）
+    if(G.r2govMaj && rand()<0.05){
+      showModal({title:'⚡ 衆議院解散！',sub:'突発イベント',
+        body:'与党が衆議院を解散した！選挙戦に突入する。',
+        btns:[{l:'選挙戦へ',t:'conf',cb:()=>{log('解散！緊急選挙！','b');startElection();}}]
+      });
+      return;
+    }
+    // 首班指名チェック（民政党が選挙なしで過半数）
+    checkPMNomination();
+  }
+
+  const evs=monthEvents();
+  let i=0;
+  const proc=()=>{
+    if(i>=evs.length){
+      oppPties().forEach(p=>p.intimacy=Math.min(100,Math.max(0,p.intimacy+(rand()*4-2))));
+      syncSup(); updateUI(); return;
+    }
+    applyEvent(evs[i++]);
+    setTimeout(proc,150);
+  };
+  proc();
+}
+
+function checkPMNomination(){
+  const pl=player();
+  if(!pl||!pl.alive) return;
+  // 全野党が民政党に合流して過半数を超えた場合
+  const aliveOpps=oppPties();
+  if(aliveOpps.length===0 && pl.seats>=233){
+    // 首班指名ボタンを追加
+    if(!document.getElementById('pm-nom-btn')){
+      const btn=document.createElement('button');
+      btn.id='pm-nom-btn';
+      btn.className='ac-btn';
+      btn.style.cssText='background:rgba(200,168,75,.15);border-color:var(--gold);grid-column:span 2;';
+      btn.innerHTML='<div class="ab-name" style="color:var(--gold-l)">👑 首班指名選挙</div><div class="ab-cost">0ポイント</div><div class="ab-desc">民政党が過半数を確保！首班指名を行い政権交代を実現する。</div>';
+      btn.onclick=()=>pmNomination();
+      document.querySelector('.ac-grid').appendChild(btn);
+    }
+  }
+}
+
+function pmNomination(){
+  showModal({title:'👑 首班指名選挙',sub:'政権交代',
+    body:'民政党は国会で過半数を占める。山村俊彦を内閣総理大臣に指名する首班指名選挙を行います。',
+    btns:[{l:'指名を行う',t:'conf',cb:()=>{
+      showResult('happy','首班指名による政権交代',
+        '山村俊彦は国会の首班指名により内閣総理大臣に就任した。\n選挙を経ずして政権交代が実現。安分長期政権に終止符が打たれた。',
+        Object.fromEntries(Object.values(G.parties).map(p=>[p.id,p.seats])),null);
+    }}]
+  });
+}
+
+// ═══════════════════════════════════════
+//  ELECTION PHASE
+// ═══════════════════════════════════════
+function startElection(){
+  G.phase='election'; G.eDay=0; G.pl.ap=10; G.pl.mediaUsed=0; G.pl.unified=new Set();
+  // 第2回の場合は公示前勢力を記録
+  if(G.round===2) G.r2preSeats=G.parties['minsei']?.seats||0;
+  showScreen('sc-elec');
+  buildMap(); updateElecUI(); updateSeatBar();
+  const label=G.round===2?'第二回衆議院議員総選挙 選挙戦が始まった！':'選挙戦が始まった！公示日：2031年1月11日　投開票日：1月31日';
+  eLog(label,'e');
+}
+
+function buildMap(){
+  const map=document.getElementById('jmap'); map.innerHTML='';
+  const cells={};
+  PREFS.forEach(p=>cells[`${p.c},${p.r}`]=p);
+  for(let r=1;r<=13;r++){
+    for(let c=0;c<16;c++){
+      const pref=cells[`${c},${r}`];
+      const el=document.createElement('div');
+      if(!pref){
+        el.className='pc empty';
+      }else{
+        const s=G.pref[pref.id]['minsei']||0;
+        el.className='pc'+(s>=100?' solid':'');
+        el.id=`pc-${pref.id}`;
+        el.title=`${pref.n}: ${s.toFixed(1)}%`;
+        el.innerHTML=`<span>${pref.n.substring(0,2)}</span>`;
+        el.style.background=sup2col(s);
+        el.dataset.pid=pref.id;
+        if(s<100) el.onclick=function(){ mapSpeechConfirm(this.dataset.pid); };
+      }
+      map.appendChild(el);
+    }
+  }
+}
+
+function updateMap(){
+  PREFS.forEach(pref=>{
+    const el=document.getElementById(`pc-${pref.id}`);
+    if(!el)return;
+    const s=G.pref[pref.id]['minsei']||0;
+    el.style.background=sup2col(s);
+    el.title=`${pref.n}: ${s.toFixed(1)}%`;
+    let cls='pc';
+    if(s>=100) cls+=' solid';
+    if(G.pl.unified.has(pref.id)) cls+=' unified';
+    el.className=cls;
+    el.dataset.pid=pref.id;
+    if(s<100) el.onclick=function(){ mapSpeechConfirm(this.dataset.pid); };
+    else el.onclick=null;
+  });
+}
+
+function mapSpeechConfirm(pid){
+  const pref=PREFS.find(p=>p.id===pid); if(!pref)return;
+  const hf=G.pl.funds>=10000000;
+  const costStr=hf?'費用：1,000万円':'費用：行動力2pt（資金不足）';
+  const sb=Math.floor(G.pl.supporters/10000);
+  const baseGain=(1000/pref.pop)*Math.pow(1.05,sb);
+  const cur=G.pref[pid]['minsei']||0;
+  const preview=Math.min(baseGain,100-cur);
+  showModal({
+    title:`${pref.n}で演説`,
+    sub:costStr,
+    body:`現在の支持率: <strong>${cur.toFixed(1)}%</strong><br>予想上昇: <strong style="color:#86efac">+${preview.toFixed(2)}%</strong><br>演説後: <strong>${Math.min(100,cur+preview).toFixed(1)}%</strong><br><span style="font-size:10px;color:var(--muted)">人口 ${pref.pop}万人</span>`,
+    btns:[
+      {l:'キャンセル',t:'canc'},
+      {l:'演説する',t:'conf',cb:()=>mapSpeech(pid)}
+    ]
+  });
+}
+
+function sup2col(s){
+  if(s>=100) return '#1d4ed8';
+  if(s<=0) return 'rgba(255,255,255,0.05)';
+  const i=s/100;
+  return `rgba(${Math.floor(29+121*(1-i))},${Math.floor(78+72*(1-i))},${Math.floor(216+4*(1-i))},${0.25+i*0.75})`;
+}
+
+function updateElecUI(){
+  const day=10+G.eDay+1;
+  document.getElementById('elecDate').textContent=`2031年1月${day}日`;
+  document.getElementById('elecAP').textContent=`AP: ${G.pl.ap}`;
+  document.getElementById('eaAP').textContent=`行動力: ${G.pl.ap}/10`;
+  const ml=3-G.pl.mediaUsed;
+  document.getElementById('elecMedia').textContent=`メディア出演: 残り${ml}回`;
+  document.getElementById('mediaLeft').textContent=`残り${ml}回`;
+  document.getElementById('mediaBtn').disabled=ml<=0;
+}
+
+function mapSpeech(pid){
+  const pref=PREFS.find(p=>p.id===pid); if(!pref)return;
+  const hf=G.pl.funds>=10000000;
+  if(!hf&&G.pl.ap<2){toast('資金・行動力不足','1,000万円か2pt必要','b');return;}
+  if(hf) G.pl.funds-=10000000;
+  else G.pl.ap-=2;
+  const sb=Math.floor(G.pl.supporters/10000);
+  const baseGain=(1000/pref.pop)*Math.pow(1.05,sb);
+  const actual=speechGain(pid,baseGain);
+  syncSup();
+  updateMap(); updateElecUI(); updateSeatBar();
+  eLog(`${pref.n}で演説。+${actual.toFixed(2)}% → ${G.pref[pid]['minsei'].toFixed(1)}%`,'g');
+}
+
+function eCriticize(){
+  if(!canDo(3))return; G.pl.ap-=3;
+  const r=rand();
+  if(r<0.05){applyDelta('minsei',-1.5);normAll();syncSup();eLog('与党批判が逆効果！民政党-1.5%','b');}
+  else if(r<0.15){eLog('与党批判は効果なし');}
+  else{
+    let drop=0.5+rand()*0.5+Math.floor(G.pl.supporters/500)*0.01;
+    if(G.round===2) drop*=0.5;
+    const gs=govPties();const gt=gs.reduce((s,p)=>s+p.sup,0);
+    gs.forEach(p=>{
+      const resist=p.id==='jiyuto'?0.5:1.0;
+      applyDelta(p.id,-drop*(gt>0?p.sup/gt:0.5)*resist);
+    });
+    normAll();syncSup();eLog(`与党批判成功。与党-${(drop*0.75).toFixed(2)}%程度${G.round===2?' (第2期半減)':''}`,'g');
+  }
+  updateElecUI();updateSeatBar();updateMap();
+}
+
+function eMedia(){
+  if(!canDo(5))return;if(G.pl.mediaUsed>=3){toast('制限','3回まで','b');return;}
+  G.pl.ap-=5;G.pl.mediaUsed++;
+  applyDelta('minsei',0.5);normAll();syncSup();
+  eLog(`メディア出演。全国支持率+0.5%。残り${3-G.pl.mediaUsed}回`,'g');
+  updateElecUI();updateSeatBar();updateMap();
+}
+
+function eRegional(){
+  if(!canDo(3))return;
+  showModal({title:'地方に呼びかけ',sub:'3ポイント',
+    body:'ブロックを選んでください。',
+    opts:Object.entries(BLOCKS).map(([id,b])=>{
+      const eff=(50-b.s)/10;
+      return{label:`<strong>${b.n}</strong>ブロック　${b.s}議席　効果:+${eff.toFixed(1)}%`,value:id};
+    }),
+    btns:[{l:'キャンセル',t:'canc'},{l:'呼びかける',t:'conf',cb:(bid)=>{
+      if(!bid)return; G.pl.ap-=3;
+      const b=BLOCKS[bid];const eff=(50-b.s)/10;
+      b.p.forEach(pid=>{const cur=G.pref[pid]?.['minsei']||0;if(cur<100)G.pref[pid]['minsei']=Math.min(100,cur+eff);});
+      normAll();syncSup();
+      eLog(`${b.n}ブロックに呼びかけ。域内+${eff.toFixed(1)}%`,'g');
+      updateElecUI();updateSeatBar();updateMap();
+    }}]
+  });
+}
+
+function eUnify(){
+  const available=PREFS.filter(p=>!G.pl.unified.has(p.id));
+  showModal({title:'野党地方共闘',sub:'候補一本化',
+    body:'一本化する都道府県を選んでください。',
+    opts:available.map(p=>{
+      const cost=unifyCost(p.id);
+      const cur=G.pref[p.id]['minsei']||0;
+      return{label:`<strong>${p.n}</strong>　現:${cur.toFixed(1)}%　${cost}pt`,value:p.id};
+    }),
+    btns:[{l:'キャンセル',t:'canc'},{l:'一本化する',t:'conf',cb:(pid)=>{
+      if(!pid)return;
+      const cost=unifyCost(pid);
+      if(!canDo(cost))return;
+      G.pl.ap-=cost; G.pl.unified.add(pid);
+      // 野党支持80%→民政党、20%→与党
+      let oppTotal=0;
+      oppPties().filter(p=>p.id!=='minsei').forEach(p=>{
+        const v=G.pref[pid][p.id]||0; oppTotal+=v*0.8; G.pref[pid][p.id]=v*0.2;
+      });
+      govPties().forEach(g=>G.pref[pid][g.id]=(G.pref[pid][g.id]||0)+oppTotal*0.1);
+      G.pref[pid]['minsei']=(G.pref[pid]['minsei']||0)+oppTotal;
+      normPref(pid); syncSup();
+      const pref=PREFS.find(p=>p.id===pid);
+      eLog(`${pref.n}で候補一本化。支持率→${G.pref[pid]['minsei'].toFixed(1)}%`,'g');
+      updateMap();updateSeatBar();updateElecUI();
+    }}]
+  });
+}
+
+function eMerge(){
+  if(!canDo(5))return;
+  const os=oppPties(); if(!os.length){toast('野党なし','');return;}
+  showModal({title:'野党合併提案',sub:'5pt',
+    body:'合併を提案する政党を選んでください。',
+    opts:os.map(p=>({label:`<strong>${p.name}</strong>　親密度:${Math.round(p.intimacy)}%　成功率:${(p.intimacy/12).toFixed(1)}%`,value:p.id})),
+    btns:[{l:'キャンセル',t:'canc'},{l:'提案する',t:'conf',cb:(pid)=>{
+      if(!pid)return; G.pl.ap-=5;
+      const p=G.parties[pid];
+      if(rand()<p.intimacy/12/100){doMerge(pid);eLog(`${p.name}との合併成立！`,'g');updateSeatBar();}
+      else{eLog(`${p.name}への合併提案は断られた`,'w');toast('失敗','断られた','b');}
+      updateElecUI();
+    }}]
+  });
+}
+
+function eAbsorb(){
+  if(!canDo(10))return;
+  const os=oppPties(); if(!os.length){toast('野党なし','');return;}
+  showModal({title:'野党吸収合併提案',sub:'10pt ─ 高リスク',
+    body:'<strong style="color:#fca5a5">民政党が相手党に吸収されます。成功するとCPU党首として選挙が進みます。</strong>',
+    opts:os.map(p=>({label:`<strong>${p.name}</strong>　${p.seats}議席　成功率:${(p.intimacy/3).toFixed(1)}%`,value:p.id})),
+    btns:[{l:'キャンセル',t:'canc'},{l:'提案する（リスク大）',t:'conf',cb:(pid)=>{
+      if(!pid)return; G.pl.ap-=10;
+      const p=G.parties[pid];
+      if(rand()<p.intimacy/3/100){
+        G.absorbedBy=pid;
+        p.seats+=player().seats;
+        PREFS.forEach(pr=>{G.pref[pr.id][pid]=(G.pref[pr.id][pid]||0)+(G.pref[pr.id]['minsei']||0);G.pref[pr.id]['minsei']=0;});
+        G.parties['minsei'].alive=false;
+        normAll();syncSup();
+        eLog(`吸収合併成立！民政党は${p.name}に吸収された。選挙結果へ…`,'e');
+        setTimeout(()=>calcResult(true),1500);
+      }else{
+        eLog(`${p.name}への吸収提案は断られた`,'w');
+        toast('失敗','断られた','b');
+        updateElecUI();
+      }
+    }}]
+  });
+}
+
+function eLeaderTalk(){
+  if(!canDo(1))return;
+  const os=oppPties(); if(!os.length){toast('野党なし','','b');return;}
+  showModal({
+    title:'党首会談',sub:'1ポイント',
+    body:'会談する野党を選んでください。親密度がわずかに上昇します。',
+    opts:os.map(p=>{
+      const eff=Math.min(1, Math.min(10,10*(100/Math.max(p.seats,10))/10) * 0.1);
+      return{label:`<strong>${p.name}</strong>　親密度:${Math.round(p.intimacy)}%　<span style="color:#86efac">+${eff.toFixed(2)}%</span>`,value:p.id};
+    }),
+    btns:[
+      {l:'キャンセル',t:'canc'},
+      {l:'会談する',t:'conf',cb:(pid)=>{
+        if(!pid)return;
+        G.pl.ap-=1;
+        const eff=Math.min(1, Math.min(10,10*(100/Math.max(G.parties[pid].seats,10))/10) * 0.1);
+        G.parties[pid].intimacy=Math.min(100, G.parties[pid].intimacy+eff);
+        eLog(`${G.parties[pid].name}と党首会談。親密度+${eff.toFixed(2)}% → ${Math.round(G.parties[pid].intimacy)}%`,'g');
+        updateElecUI();
+      }}
+    ]
+  });
+}
+
+function cpuActions(){
+  Object.values(G.parties).filter(p=>p.alive&&!p.player).forEach(cp=>{
+    const targets=PREFS.filter(p=>(G.pref[p.id][cp.id]||0)<100);
+    if(!targets.length)return;
+    const n=ri(1,3);
+    for(let i=0;i<n;i++){
+      const t=targets[ri(0,targets.length-1)];
+      const gain=(1000/t.pop)*(0.8+rand()*0.4);
+      G.pref[t.id][cp.id]=Math.min(100,(G.pref[t.id][cp.id]||0)+gain);
+    }
+  });
+  normAll(); syncSup();
+}
+
+// 波及効果（支持率100の県から隣接県へ）
+function spreadEffect(){
+  PREFS.forEach(pref=>{
+    const s=G.pref[pref.id]['minsei']||0;
+    if(s<100)return;
+    // 隣接県判定（簡略：同ブロック内の他県）
+    const sameBlock=PREFS.filter(p=>p.bl===pref.bl&&p.id!==pref.id);
+    const bigPref=['tokyo','kanagawa','osaka'].includes(pref.id);
+    const midPref=['aichi','fukuoka','hokkaido','hyogo'].includes(pref.id);
+    const spread=bigPref?0.5:midPref?0.75:1;
+    sameBlock.forEach(nb=>{
+      if((G.pref[nb.id]['minsei']||0)<100){
+        G.pref[nb.id]['minsei']=Math.min(100,(G.pref[nb.id]['minsei']||0)+spread);
+      }
+    });
+  });
+}
+
+function eNextDay(){
+  cpuActions();
+  spreadEffect();
+  elecDayEvents().forEach(ev=>applyEvent(ev));
+  oppPties().forEach(p=>p.intimacy=Math.min(100,Math.max(0,p.intimacy+(rand()*2-1))));
+  G.eDay++; G.pl.ap=10;
+  if(G.eDay>=21){calcResult(false);return;}
+  updateMap(); updateElecUI(); updateSeatBar();
+  eLog(`2031年1月${10+G.eDay+1}日 ─ 選挙戦${G.eDay}日目`);
+}
+
+// ═══════════════════════════════════════
+//  SEAT BAR
+// ═══════════════════════════════════════
+function pickFromSup(sup){
+  let t=0;for(const v of Object.values(sup))t+=v;
+  if(t<=0)return null;
+  let r=rand()*t,cum=0;
+  for(const[pid,v] of Object.entries(sup)){cum+=v;if(r<=cum)return pid;}
+  return null;
+}
+
+// 1回だけ計算して保存する選挙結果オブジェクト
+// { total:{pid:seats}, pref:{prefId:{pid:seats}}, block:{blockId:{pid:seats}} }
+function calcElectionResults(){
+  const res={total:{}, pref:{}, block:{}};
+  const alivePids=Object.values(G.parties).filter(p=>p.alive).map(p=>p.id);
+  alivePids.forEach(pid=>res.total[pid]=0);
+
+  // alive党のみに正規化するヘルパー
+  function normAlive(rawSup){
+    const n={};
+    let t=0;
+    for(const pid of alivePids){
+      const v=rawSup[pid]||0;
+      n[pid]=v; t+=v;
+    }
+    if(t<=0){
+      // 均等配分
+      alivePids.forEach(pid=>n[pid]=1/alivePids.length);
+    }else{
+      for(const pid of alivePids) n[pid]=n[pid]/t;
+    }
+    return n;
+  }
+
+  // 小選挙区：都道府県ごとに1議席ずつ計算
+  PREFS.forEach(pref=>{
+    const prefSeats={};
+    alivePids.forEach(pid=>prefSeats[pid]=0);
+    const norm=normAlive(G.pref[pref.id]||{});
+    for(let i=0;i<pref.sm;i++){
+      const w=pickFromSup(norm);
+      if(w){prefSeats[w]=(prefSeats[w]||0)+1;res.total[w]=(res.total[w]||0)+1;}
+    }
+    res.pref[pref.id]=prefSeats;
+  });
+
+  // 比例代表：ブロックごとに1議席ずつ計算
+  for(const[bid,b] of Object.entries(BLOCKS)){
+    const blockSeats={};
+    alivePids.forEach(pid=>blockSeats[pid]=0);
+    const rawBs={};
+    b.p.forEach(prefId=>{
+      for(const[party,v] of Object.entries(G.pref[prefId]||{})){
+        rawBs[party]=(rawBs[party]||0)+v;
+      }
+    });
+    const norm=normAlive(rawBs);
+    for(let i=0;i<b.s;i++){
+      const w=pickFromSup(norm);
+      if(w){blockSeats[w]=(blockSeats[w]||0)+1;res.total[w]=(res.total[w]||0)+1;}
+    }
+    res.block[bid]=blockSeats;
+  }
+
+  // 検証
+  const sum=Object.values(res.total).reduce((a,b)=>a+b,0);
+  console.log('総議席数:',sum,'/ 期待値:465');
+  // 万が一ズレがあれば最大党に補填
+  if(sum!==465){
+    const diff=465-sum;
+    const topPid=alivePids.reduce((a,b)=>res.total[a]>res.total[b]?a:b);
+    res.total[topPid]=(res.total[topPid]||0)+diff;
+    console.log('補填:',diff,'→',topPid);
+  }
+  return res;
+}
+
+// 互換性維持用（議席バー表示など）
+function predictSeats(){
+  return calcElectionResults().total;
+}
+
+function updateSeatBar(){
+  const bar=document.getElementById('seatBar');
+  const maj=document.getElementById('majArea');
+  if(!bar)return;
+  const pred=predictSeats();
+  const total=465;
+  bar.innerHTML=Object.entries(pred).sort((a,b)=>b[1]-a[1]).map(([pid,s])=>{
+    if(s<=0)return'';
+    const p=G.parties[pid]; if(!p)return'';
+    const ch=PARTY_CHAR[pid]||p.sn.substring(0,1);
+    const label=s>8?`${ch}${s}`:'';
+    return`<div class="sbar-seg" style="width:${(s/total*100).toFixed(1)}%;background:${p.col};font-size:9px;letter-spacing:0" title="${p.name}:${s}議席">${label}</div>`;
+  }).join('');
+  if(maj) maj.innerHTML=`<div class="maj-mark" style="left:${(233/total*100).toFixed(1)}%">233</div>`;
+}
+
+// ═══════════════════════════════════════
+//  ELECTION RESULT
+// ═══════════════════════════════════════
+function calcResult(absorbed){
+  // 1回だけ計算して保存
+  const elecRes=calcElectionResults();
+  G.elecRes=elecRes; // グローバルに保存
+  startCounting(elecRes, absorbed?G.absorbedBy:null);
+}
+
+function determineEnding(final, absorbedBy){
+  const absorbed=!!absorbedBy;
+  Object.entries(final).forEach(([pid,s])=>{if(G.parties[pid])G.parties[pid].seats=s;});
+  const pl=G.parties['minsei'];
+  const govS=govPties().reduce((s,p)=>s+p.seats,0);
+  const plS=pl?.seats||0;
+  const absP=absorbed&&absorbedBy?G.parties[absorbedBy]:null;
+  const isR2=G.round===2;
+  // 公示前勢力（第1回=15、第2回=開始時保存値）
+  const prevSeats=isR2?G.r2preSeats:15;
+
+  // ── 吸収された場合
+  if(absorbed){
+    const as=absP?.seats||0;
+    if(as>=233){
+      return showResult('true',isR2?'第二幕の黒子':'黒子の勝利',
+        `山村俊彦は${absP.name}に身を捧げた。その智謀が政権交代を成し遂げた。安分内閣は終焉を迎えた。\n山村はその後も${absP.name}の陰の実力者として永田町に影響を与え続けた。`,final,absorbedBy);
+    }else{
+      return showResult('verybad','吸収されど届かず',
+        `民政党は${absP.name}に吸収されたが、政権交代には届かなかった。山村俊彦の政治的挑戦は幕を閉じた。`,final,absorbedBy);
+    }
+  }
+
+  // ── 民政党が過半数
+  if(pl?.alive&&plS>=233){
+    return showResult('happy',isR2?'第二幕の逆転劇':'政権奪取',
+      isR2?'二度目の選挙で民政党はついに過半数を獲得した。山村俊彦は内閣総理大臣に就任。長年の悲願がついに実を結んだ。'
+         :'民政党は単独過半数を獲得した。安分鑑三は約束通り辞意を表明。山村俊彦は内閣総理大臣に指名された。\n12年間の安分政権が終わり、日本は新たな時代へと歩み始めた。',
+      final,null);
+  }
+
+  // ── 与党が過半数割れ → 第2期へ（第1回のみ）
+  if(!isR2 && govS<233){
+    showCoalition(final,plS,absorbedBy);return;
+  }
+
+  // ── 与党が過半数維持（第2回）→ ゲームオーバー
+  if(isR2 && govS>=233){
+    if(plS>G.r2preSeats){
+      return showResult('bad','二度目も及ばず',
+        '二度目の選挙でも政権交代には届かなかった。民政党は議席を積み上げたが、安分政権の岩盤は崩せなかった。',final,null);
+    }else{
+      return showResult('verybad','二度目の惨敗',
+        '二度目の選挙で民政党は公示前勢力を超えられなかった。山村俊彦の政治生命は事実上終わった。',final,null);
+    }
+  }
+
+  // ── 第1回：与党過半数維持
+  if(!isR2 && pl?.alive){
+    const maxOpp=Math.max(...Object.values(G.parties).filter(p=>p.alive&&!p.gov).map(p=>p.seats));
+    if(plS===maxOpp&&plS>0){
+      // トゥルーエンド経路→第2期へ
+      startRound2(final, true);return;
+    }else if(plS>15){
+      // バッドエンド経路→第2期へ
+      startRound2(final, false);return;
+    }else{
+      return showResult('verybad','惨敗',
+        '民政党は公示前と変わらない議席しか獲得できなかった。山村俊彦への批判が高まり、党内から党首交代を求める声が上がった。',final,null);
+    }
+  }
+
+  return showResult('verybad','壊滅','民政党は選挙で壊滅的な敗北を喫した。',final,null);
+}
+
+function showCoalition(final,plS,absorbedBy){
+  const props=oppPties().filter(p=>{
+    const c=(p.intimacy-20)/5;
+    return rand()*100<c;
+  });
+  if(!props.length){
+    // 連立なし→第2期へ
+    showModal({title:'与党が過半数割れ！',sub:'しかし連立の打診がない…',
+      body:`与党は過半数を割れた！しかし連立を申し出る野党がなかった。<br>民政党: <strong>${plS}議席</strong><br><br>第二回衆議院選挙へ向けて戦いを続ける。`,
+      btns:[{l:'第2期へ',t:'conf',cb:()=>startRound2(final,plS>15)}]
+    });
+    return;
+  }
+  const copts=props.map(p=>({party:p,combined:plS+p.seats}));
+  showModal({
+    title:'連立政権の打診',sub:'選挙後 ─ 与党が過半数割れ',
+    body:'与党が過半数を割れた！野党から連立の打診がきている。',
+    opts:copts.map(o=>({label:`<strong>${o.party.name}</strong>　${o.party.seats}議席　合計<strong>${o.combined}議席</strong>${o.combined>=233?' ✓ 過半数':''}`,value:o.party.id})),
+    btns:[
+      {l:'連立せず第2期へ',t:'canc',cb:()=>startRound2(final,plS>15)},
+      {l:'連立を受け入れる',t:'conf',cb:(pid)=>{
+        if(!pid)return;
+        const combined=plS+(G.parties[pid]?.seats||0);
+        if(combined>=233){
+          showResult('happy','連立政権誕生',`民政党と${G.parties[pid].name}の連立で過半数確保。山村は総理大臣に就任した。`,final,null);
+        }else{
+          startRound2(final,plS>15);
+        }
+      }}
+    ]
+  });
+}
+
+function startRound2(final, isFirstGood){
+  // 第2期の初期設定
+  G.round=2;
+  G.r2turn=0;
+  G.r2preSeats=G.parties['minsei']?.seats||0;
+  G.r2absorbedBy=null;
+  // 与党が過半数を持っているか確認
+  const govS=govPties().reduce((s,p)=>s+p.seats,0);
+  G.r2govMaj=govS>=233;
+
+  // 6ヶ月ごとの与党回復：最初の回復も即適用
+  applyDelta('jiyuto',10); applyDelta('nisshin',2);
+  normAll(); syncSup();
+
+  // 内閣不信任案ボタンの表示制御
+  const ncBtn=document.getElementById('noconf-btn');
+  if(ncBtn) ncBtn.style.display=G.r2govMaj?'none':'block';
+
+  const msg=G.r2govMaj
+    ?'与党は過半数を維持。安分政権が継続する。第二回衆議院選挙まで最大4年間。月5%の確率で解散が行われる。'
+    :'与党は過半数割れの少数与党となった。内閣不信任案が使用可能。';
+
+  showModal({
+    title:'第二回衆議院選挙へ',
+    sub:'2031年 ─ 戦いは続く',
+    body:`<strong>${G.parties['minsei']?.seats||0}議席</strong>を獲得した民政党。しかし政権交代には届かなかった。<br><br>${msg}<br><br>与党は地力を取り戻しつつある。時間が経つほど不利になる。`,
+    btns:[{l:'第2期を開始する',t:'conf',cb:()=>{
+      showScreen('sc-game');
+      log(`第二期開始。民政党${G.parties['minsei']?.seats||0}議席からスタート。`,'e');
+      if(!G.r2govMaj) log('少数与党政権。内閣不信任案が使用可能になった。','w');
+      updateUI();
+    }}]
+  });
+}
+
+function showResult(ending,title,story,final,absBy){
+  showScreen('sc-result');
+  const badges={happy:'HAPPY END',true:'TRUE END',bad:'BAD END',verybad:'VERY BAD END'};
+  document.getElementById('endBadge').textContent=badges[ending]||'END';
+  document.getElementById('endBadge').className=`end-type ${ending==='verybad'?'superbad':ending}`;
+  document.getElementById('resTitle').textContent=title;
+
+  const plS=final['minsei']||0;
+  const absS=absBy?(final[absBy]||0):0;
+  const disp=absBy?absS:plS;
+  document.getElementById('resSeats').textContent=disp;
+  document.getElementById('resSeatsLbl').textContent=absBy?`${G.parties[absBy]?.name} 獲得議席`:'民政党 獲得議席';
+  const maj=document.getElementById('resMaj');
+  maj.textContent=disp>=233?'✓ 過半数獲得':`過半数まであと${233-disp}議席`;
+  maj.style.color=disp>=233?'#86efac':'#fca5a5';
+
+  const sb=document.getElementById('resSBar');
+  sb.innerHTML=Object.entries(final).sort((a,b)=>b[1]-a[1]).map(([pid,s])=>{
+    if(s<=0)return'';const p=G.parties[pid];if(!p)return'';
+    const ch=PARTY_CHAR[pid]||p.sn.substring(0,1);
+    const label=s>8?`${ch}${s}`:'';
+    return`<div class="sbar-seg" style="width:${(s/465*100).toFixed(1)}%;background:${p.col};font-size:9px;letter-spacing:0" title="${p.name}:${s}議席">${label}</div>`;
+  }).join('');
+
+  document.getElementById('resAll').innerHTML=Object.entries(final).sort((a,b)=>b[1]-a[1]).map(([pid,s])=>{
+    if(s===0)return'';const p=G.parties[pid];if(!p||!p.alive)return'';
+    const init=PARTY_DEF[pid]?.is||0;const diff=s-init;
+    const cc=diff>0?'up':diff<0?'down':'same';
+    const cs=diff>0?`+${diff}`:diff<0?`${diff}`:'±0';
+    return`<div class="ra-item"><div class="ra-name" style="color:${p.col}">${p.name}</div><div class="ra-seats">${s}</div><div class="ra-chg ${cc}">${cs}</div></div>`;
+  }).join('');
+
+  document.getElementById('resStory').innerHTML=story.split('\n').map(s=>`<p>${s}</p>`).join('');
+}
+
+// ═══════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════
+// ── 横画面チェック
+function checkOrientation(){
+  const ov=document.getElementById('rotate-overlay');
+  const isLandscape=window.innerWidth>window.innerHeight;
+  ov.style.display=isLandscape?'none':'flex';
+}
+window.addEventListener('resize',checkOrientation);
+window.addEventListener('orientationchange',checkOrientation);
+document.addEventListener('DOMContentLoaded',checkOrientation);
+
+// ── 一本化コスト
+function unifyCost(pid){
+  if(['tokyo','kanagawa','osaka','aichi'].includes(pid)) return 10;
+  if(['hokkaido','saitama','chiba','hyogo','hiroshima','fukuoka'].includes(pid)) return 8;
+  return 5;
+}
+
+// ── 開票演出グローバル
+let countingFinal={};
+let countingElecRes=null;
+let countingAbsorbed=null;
+let countingTimer=null;
+let countingSkipped=false;
+
+function startCounting(elecRes, absorbed){
+  countingFinal=elecRes.total;
+  countingElecRes=elecRes;
+  countingAbsorbed=absorbed;
+  countingSkipped=false;
+  showScreen('sc-count');
+  buildCountMaps(elecRes.total);
+  runCountingAnimation(elecRes, absorbed);
+}
+
+function skipCounting(){
+  countingSkipped=true;
+  if(countingTimer) clearTimeout(countingTimer);
+  // 小選挙区を全県即表示（保存済み結果使用）
+  PREFS.forEach(p=>showSmallResult(p.id, countingElecRes));
+  updateCountBar(countingFinal, true);
+  setTimeout(()=>{
+    buildSingleCountMap();
+    Object.keys(BLOCKS).forEach(bid=>showPropResult(bid, countingElecRes));
+    updateCountBar(countingFinal, true);
+    setTimeout(()=>finishCounting(countingFinal, countingAbsorbed), 400);
+  }, 300);
+}
+
+function buildCountMaps(final){
+  // 単一地図を小選挙区モードで初期化
+  buildSingleCountMap();
+  // 政党パネル
+  buildPartyPanel(final);
+  // バー初期化
+  document.getElementById('count-sbar').innerHTML='';
+  document.getElementById('count-maj').innerHTML=`<div class="maj-mark" style="left:${(233/465*100).toFixed(1)}%">233</div>`;
+}
+
+function buildSingleCountMap(){
+  const map=document.getElementById('count-main-map'); if(!map) return;
+  map.innerHTML='';
+  const cells={};
+  PREFS.forEach(p=>cells[`${p.c},${p.r}`]=p);
+  for(let r=1;r<=13;r++){
+    for(let c=0;c<16;c++){
+      const pref=cells[`${c},${r}`];
+      const el=document.createElement('div');
+      if(!pref){
+        el.className='pc empty';
+      }else{
+        el.className='pc';
+        el.style.background='rgba(255,255,255,0.04)';
+        el.style.border='1px solid rgba(255,255,255,0.06)';
+        el.style.cursor='default';
+        el.id=`cm-${pref.id}`;
+        el.innerHTML=`<span style="font-size:5.5px;color:rgba(255,255,255,.4)">${pref.n.substring(0,2)}</span>`;
+      }
+      map.appendChild(el);
+    }
+  }
+}
+
+function buildPartyPanel(final){
+  const panel=document.getElementById('count-party-panel'); if(!panel) return;
+  panel.innerHTML='';
+  const sorted=Object.values(G.parties).filter(p=>p.alive).sort((a,b)=>b.seats-a.seats);
+  sorted.forEach(p=>{
+    const div=document.createElement('div');
+    div.style.cssText='background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:3px;padding:8px 10px;display:flex;align-items:center;gap:8px;';
+    div.innerHTML=`<div style="width:8px;height:8px;border-radius:50%;background:${p.col};flex-shrink:0;"></div>
+      <div style="flex:1;font-size:10px;color:var(--text-d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.name}</div>
+      <div id="cp-${p.id}" style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--gold-l);">0</div>`;
+    panel.appendChild(div);
+  });
+}
+
+// 南から北の順（九州→四国→中国→近畿→東海→関東→東北→北海道）
+const PREF_ORDER_SOUTH=[
+  'okinawa','kagoshima','miyazaki','kumamoto','nagasaki','saga','oita','fukuoka',
+  'kochi','ehime','kagawa','tokushima',
+  'yamaguchi','hiroshima','shimane','tottori','okayama',
+  'wakayama','nara','hyogo','osaka','kyoto','shiga','mie','aichi','shizuoka',
+  'fukui','ishikawa','toyama','nagano','yamanashi','kanagawa','tokyo','chiba','saitama','gunma','tochigi','ibaraki',
+  'niigata','fukushima','yamagata','akita','miyagi','iwate','aomori','hokkaido'
+];
+
+const BLOCK_ORDER=['kyushu','shikoku','chugoku','kinki','tokai','minami_k','kita_k','tokyo','hokushin','tohoku','hokkaido'];
+
+let currentCountSeats={};
+
+function runCountingAnimation(elecRes, absorbed){
+  Object.values(G.parties).filter(p=>p.alive).forEach(p=>currentCountSeats[p.id]=0);
+  document.getElementById('countPhaseLabel').textContent='小選挙区 開票中…';
+  document.getElementById('countBarLabel').textContent='小選挙区';
+  let idx=0;
+  function nextPref(){
+    if(countingSkipped) return;
+    if(idx>=PREF_ORDER_SOUTH.length){
+      setTimeout(()=>startPropPhase(elecRes, absorbed), 1000);
+      return;
+    }
+    const pid=PREF_ORDER_SOUTH[idx++];
+    showSmallResult(pid, elecRes);
+    updateCountBar(countingFinal, true);
+    countingTimer=setTimeout(nextPref, 1000);
+  }
+  countingTimer=setTimeout(nextPref, 500);
+}
+
+function showSmallResult(prefId, elecRes){
+  const pref=PREFS.find(p=>p.id===prefId); if(!pref) return;
+  // 保存済み計算結果を使用（再計算しない）
+  const prefSeats=elecRes.pref[prefId]||{};
+  let maxP=null, maxS=0;
+  for(const[p,s] of Object.entries(prefSeats)){
+    if(s>maxS){maxS=s;maxP=p;}
+  }
+  const minsei=prefSeats['minsei']||0;
+  const el=document.getElementById(`cm-${prefId}`);
+  if(!el) return;
+  const col=maxP&&G.parties[maxP]?G.parties[maxP].col:'rgba(60,60,60,0.6)';
+  el.style.background=col;
+  el.style.border='1px solid rgba(255,255,255,.15)';
+  el.style.opacity='0';
+  el.style.transition='opacity .3s';
+  if(minsei>0){
+    el.innerHTML=`<span style="font-size:6px;font-weight:700;color:#86efac;text-shadow:0 1px 2px rgba(0,0,0,.9)">${minsei}</span>`;
+  }else{
+    el.innerHTML=`<span style="font-size:5.5px;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.9)">${pref.n.substring(0,2)}</span>`;
+  }
+  setTimeout(()=>el.style.opacity='1',50);
+  for(const[p,s] of Object.entries(prefSeats)){
+    currentCountSeats[p]=(currentCountSeats[p]||0)+s;
+    const cpEl=document.getElementById(`cp-${p}`);
+    if(cpEl) cpEl.textContent=currentCountSeats[p];
+  }
+}
+
+function startPropPhase(elecRes, absorbed){
+  if(countingSkipped) return;
+  document.getElementById('countPhaseLabel').textContent='比例代表 開票中…';
+  document.getElementById('countBarLabel').textContent='比例代表';
+  buildSingleCountMap();
+  // 比例分カウンターをリセット（小選挙区分は保持）
+  let idx=0;
+  function nextBlock(){
+    if(countingSkipped) return;
+    if(idx>=BLOCK_ORDER.length){
+      setTimeout(()=>finishCounting(elecRes.total, absorbed), 1500);
+      return;
+    }
+    const bid=BLOCK_ORDER[idx++];
+    showPropResult(bid, elecRes);
+    updateCountBar(countingFinal, true);
+    countingTimer=setTimeout(nextBlock, 1000);
+  }
+  countingTimer=setTimeout(nextBlock, 500);
+}
+
+function showPropResult(blockId, elecRes){
+  const block=BLOCKS[blockId]; if(!block) return;
+  // 保存済み計算結果を使用（再計算しない）
+  const blockSeats=elecRes.block[blockId]||{};
+  let maxP=null, maxS=0;
+  for(const[p,s] of Object.entries(blockSeats)){if(s>maxS){maxS=s;maxP=p;}}
+  const minsei=blockSeats['minsei']||0;
+  const col=maxP&&G.parties[maxP]?G.parties[maxP].col:'rgba(60,60,60,0.6)';
+
+  block.p.forEach((prefId,idx)=>{
+    const pref=PREFS.find(p=>p.id===prefId); if(!pref) return;
+    const el=document.getElementById(`cm-${prefId}`);
+    if(!el) return;
+    el.style.background=col;
+    el.style.border='1px solid rgba(255,255,255,.15)';
+    el.style.opacity='0';
+    el.style.transition='opacity .3s';
+    if(idx===0 && minsei>0){
+      el.innerHTML=`<span style="font-size:6px;font-weight:700;color:#86efac;text-shadow:0 1px 2px rgba(0,0,0,.9)">${minsei}</span>`;
+    }else{
+      el.innerHTML=`<span style="font-size:5.5px;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.9)">${pref.n.substring(0,2)}</span>`;
+    }
+    setTimeout(()=>el.style.opacity='1',50);
+  });
+
+  for(const[p,s] of Object.entries(blockSeats)){
+    currentCountSeats[p]=(currentCountSeats[p]||0)+s;
+    const cpEl=document.getElementById(`cp-${p}`);
+    if(cpEl) cpEl.textContent=currentCountSeats[p];
+  }
+}
+
+function updateCountBar(final, partial=false){
+  const bar=document.getElementById('count-sbar'); if(!bar) return;
+  const total=465;
+  const data=partial?currentCountSeats:final;
+  const sum=Object.values(data).reduce((a,b)=>a+b,0);
+  if(sum===0) return;
+  bar.innerHTML=Object.entries(data).filter(([,s])=>s>0).sort((a,b)=>b[1]-a[1]).map(([pid,s])=>{
+    const p=G.parties[pid]; if(!p) return'';
+    const ch=PARTY_CHAR[pid]||p.sn.substring(0,1);
+    return`<div class="sbar-seg" style="width:${(s/total*100).toFixed(1)}%;background:${p.col};font-size:9px;letter-spacing:0" title="${p.name}:${s}">${s>8?ch+s:''}</div>`;
+  }).join('');
+}
+
+function finishCounting(final, absorbed){
+  // finalで議席を上書き
+  Object.entries(final).forEach(([pid,s])=>{if(G.parties[pid])G.parties[pid].seats=s;});
+  // エンディング判定へ
+  determineEnding(final, absorbed);
+}
+
+function startGame(){
+  checkOrientation();
+  initState();syncSup();updateUI();showScreen('sc-game');
+  log('民政党が旗揚げした。衆議院選挙まで残り12ヶ月。政権奪取を目指せ！','e');
+}
+function resetGame(){showScreen('sc-open');}
+</script>
+
+</body>
+</html>
